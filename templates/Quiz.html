@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Quiz</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 50px 0;
+        display: flex;
+        justify-content: center;
+    }
+     .navbar {
+        position: fixed;
+        top: 0;
+         left: 0;
+         width: 95%;
+         z-index: 1000;
+        background-color: #6B78F0;
+        padding: 12px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 14px;
+    }
+
+    .quiz-container {
+        width: 60%;
+        background: #f3f3f6;
+        color: rgb(8, 2, 2);
+        margin-top: 200px;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .count {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .question-box {
+        background: hsl(266, 23%, 94%);
+        padding: 30px;
+        border-radius: 10px;
+        border: 2px solid #0e0e10;
+        text-align: center;
+    }
+
+    .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .options label {
+        background: #bcc1f0;
+        padding: 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: block;
+        font-size: 16px;
+    }
+
+    .options input {
+        margin-right: 8px;
+        transform: scale(1.2);
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #cacad5;
+        color: rgb(6, 5, 5);
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+</style>
+</head>
+<div class="navbar">
+    <div><img src="logo.png" width="120"></div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Feature</a>
+        <a href="#">About us</a>
+        <a href="#">Contact</a>
+        <a href="login.html">Login / Sign Up</a>
+    </div>
+</div>
+
+<div class="quiz-container">
+    <div class="title">Career Discovery Quiz</div>
+    <div class="count" id="count"></div>
+
+    <div class="question-box">
+        <h3 id="question"></h3>
+
+        <div class="options" id="optionsBox"></div>
+
+        <div class="buttons">
+            <button onclick="prevQuestion()">PREVIOUS</button>
+            <button id="nextBtn" onclick="nextQuestion()">NEXT</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    
+    // QUIZ QUESTIONS
+    const quiz = [
+        {
+            question: "What type of work do you enjoy the most?",
+            options: ["Solving problems", "Creating designs or visuals", "Helping & talking to people", "Managing tasks or planning"]
+        },
+        {
+            question: "Which subject do you like the most?",
+            options: ["Maths / Computers", "Art / Design / Media", "Psychology / Social Sciences", "Business / Economics"]
+        },
+        {
+            question: "What is your strongest skill?",
+            options: ["Logical thinking", "Stability", "Growth", "Creativity"]
+        },
+        {
+            question: "When learning something new, you prefer:",
+            options: ["Practical and technical tasks", "Creativity", "Communication", "Organising / Planning"]
+        },
+        {
+            question: "What motivates you more?",
+            options: ["Building or fixing things", "Making beautiful things", "Helping others grow", "Leading or managing"]
+        },
+        {
+            question: "How do you solve problems?",
+            options: ["Analyze data", "Think creatively", "Talk to people", "Plan strategically"]
+        },
+        {
+            question: "What is your dream work style?",
+            options: ["Coding / Building apps", "Designing / Creating visuals", "Counselling / Guiding people", "Managing business / Teams"]
+        },
+        {
+            question: "Which career goal attracts you?",
+            options: ["High-paying tech job", "Creative industry job", "People-oriented profession", "Business or management role"]
+        }
+    ];
+
+    let current = 0;
+    let answers = {};
+
+    function loadQuestion() {
+        document.getElementById("count").innerHTML =
+            `Question ${current + 1} of ${quiz.length}`;
+
+        document.getElementById("question").innerHTML = quiz[current].question;
+
+        let optionsHTML = "";
+        quiz[current].options.forEach((opt, index) => {
+            let checked = answers[current] == index ? "checked" : "";
+            optionsHTML += `
+                <label>
+                    <input type="radio" name="option" value="${index}" ${checked}>
+                    ${opt}
+                </label>`;
+        });
+
+        document.getElementById("optionsBox").innerHTML = optionsHTML;
+
+        // Change NEXT to SUBMIT on last question
+        let nextBtn = document.getElementById("nextBtn");
+        if (current === quiz.length - 1) {
+            nextBtn.innerHTML = "SUBMIT";
+            nextBtn.onclick = submitQuiz;
+        } else {
+            nextBtn.innerHTML = "NEXT";
+            nextBtn.onclick = nextQuestion;
+        }
+    }
+
+    function nextQuestion() {
+        saveAnswer();
+        if (current < quiz.length - 1) {
+            current++;
+            loadQuestion();
+        }
+    }
+
+    function prevQuestion() {
+        saveAnswer();
+        if (current > 0) {
+            current--;
+            loadQuestion();
+        }
+    }
+
+    function saveAnswer() {
+        let selected = document.querySelector("input[name='option']:checked");
+        if (selected) {
+            answers[current] = parseInt(selected.value);
+        }
+    }
+
+    // ==========================================
+    // 🔥 SUBMIT QUIZ & SEND TO BACKEND
+    // ==========================================
+    function submitQuiz() {
+        saveAnswer();
+        
+        // Check if all questions are answered
+        if (Object.keys(answers).length < quiz.length) {
+            alert('⚠️ Please answer all questions before submitting!');
+            return;
+        }
+        
+        // Show loading
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.innerHTML = "SUBMITTING...";
+        nextBtn.disabled = true;
+        
+        // Calculate career matches
+        const results = calculateCareerMatch();
+        
+        // Send to backend
+        fetch('/submit_quiz', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                answers: answers,
+                topCareer: results.topCareer,
+                allScores: results.allScores,
+                quizScore: results.quizScore,
+                topCareers: results.topCareers
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'login_required') {
+                // User not logged in - redirect to register
+                alert('📝 Please create an account to save your results!');
+                
+                // Save results temporarily in session storage as backup
+                sessionStorage.setItem('quizResults', JSON.stringify(results));
+                
+                window.location.href = data.redirect;
+            } else if (data.status === 'success') {
+                // Success - redirect to dashboard
+                alert('✅ Quiz submitted successfully!');
+                window.location.href = data.redirect;
+            } else {
+                // Error
+                alert('❌ Something went wrong. Please try again.');
+                nextBtn.innerHTML = "SUBMIT";
+                nextBtn.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('❌ Connection error. Please check if the server is running.');
+            nextBtn.innerHTML = "SUBMIT";
+            nextBtn.disabled = false;
+        });
+    }
+
+    // ==========================================
+    // 🎯 CAREER MATCHING ALGORITHM
+    // ==========================================
+    function calculateCareerMatch() {
+        let scores = {
+            'Software Developer': 0,
+            'UX Designer': 0,
+            'Digital Marketer': 0,
+            'Product Manager': 0,
+            'Data Analyst': 0
+        };
+        
+        // Question 0: What type of work do you enjoy?
+        if (answers[0] === 0) { // Solving problems
+            scores['Software Developer'] += 25;
+            scores['Data Analyst'] += 20;
+            scores['Product Manager'] += 15;
+        } else if (answers[0] === 1) { // Creating designs or visuals
+            scores['UX Designer'] += 30;
+            scores['Digital Marketer'] += 20;
+        } else if (answers[0] === 2) { // Helping & talking to people
+            scores['Product Manager'] += 20;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[0] === 3) { // Managing tasks or planning
+            scores['Product Manager'] += 30;
+            scores['Digital Marketer'] += 15;
+        }
+        
+        // Question 1: Which subject do you like?
+        if (answers[1] === 0) { // Maths / Computers
+            scores['Software Developer'] += 30;
+            scores['Data Analyst'] += 25;
+        } else if (answers[1] === 1) { // Art / Design / Media
+            scores['UX Designer'] += 30;
+            scores['Digital Marketer'] += 20;
+        } else if (answers[1] === 2) { // Psychology / Social Sciences
+            scores['Product Manager'] += 20;
+            scores['UX Designer'] += 15;
+        } else if (answers[1] === 3) { // Business / Economics
+            scores['Product Manager'] += 25;
+            scores['Digital Marketer'] += 20;
+        }
+        
+        // Question 2: Strongest skill
+        if (answers[2] === 0) { // Logical thinking
+            scores['Software Developer'] += 25;
+            scores['Data Analyst'] += 25;
+        } else if (answers[2] === 1) { // Stability
+            scores['Product Manager'] += 15;
+            scores['Data Analyst'] += 15;
+        } else if (answers[2] === 2) { // Growth
+            scores['Product Manager'] += 20;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[2] === 3) { // Creativity
+            scores['UX Designer'] += 30;
+            scores['Digital Marketer'] += 20;
+        }
+        
+        // Question 3: Learning preference
+        if (answers[3] === 0) { // Practical and technical
+            scores['Software Developer'] += 25;
+            scores['Data Analyst'] += 20;
+        } else if (answers[3] === 1) { // Creativity
+            scores['UX Designer'] += 25;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[3] === 2) { // Communication
+            scores['Product Manager'] += 20;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[3] === 3) { // Organizing / Planning
+            scores['Product Manager'] += 25;
+            scores['Data Analyst'] += 15;
+        }
+        
+        // Question 4: Motivation
+        if (answers[4] === 0) { // Building or fixing things
+            scores['Software Developer'] += 30;
+            scores['Product Manager'] += 10;
+        } else if (answers[4] === 1) { // Making beautiful things
+            scores['UX Designer'] += 30;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[4] === 2) { // Helping others grow
+            scores['Product Manager'] += 20;
+            scores['UX Designer'] += 10;
+        } else if (answers[4] === 3) { // Leading or managing
+            scores['Product Manager'] += 30;
+            scores['Digital Marketer'] += 15;
+        }
+        
+        // Question 5: Problem solving
+        if (answers[5] === 0) { // Analyze data
+            scores['Data Analyst'] += 30;
+            scores['Software Developer'] += 20;
+        } else if (answers[5] === 1) { // Think creatively
+            scores['UX Designer'] += 25;
+            scores['Digital Marketer'] += 20;
+        } else if (answers[5] === 2) { // Talk to people
+            scores['Product Manager'] += 20;
+            scores['Digital Marketer'] += 15;
+        } else if (answers[5] === 3) { // Plan strategically
+            scores['Product Manager'] += 25;
+            scores['Data Analyst'] += 15;
+        }
+        
+        // Question 6: Dream work style
+        if (answers[6] === 0) { // Coding / Building apps
+            scores['Software Developer'] += 35;
+        } else if (answers[6] === 1) { // Designing / Creating visuals
+            scores['UX Designer'] += 35;
+        } else if (answers[6] === 2) { // Counselling / Guiding people
+            scores['Product Manager'] += 25;
+        } else if (answers[6] === 3) { // Managing business / Teams
+            scores['Product Manager'] += 30;
+            scores['Digital Marketer'] += 15;
+        }
+        
+        // Question 7: Career goal
+        if (answers[7] === 0) { // High-paying tech job
+            scores['Software Developer'] += 30;
+            scores['Data Analyst'] += 20;
+            scores['Product Manager'] += 15;
+        } else if (answers[7] === 1) { // Creative industry job
+            scores['UX Designer'] += 35;
+            scores['Digital Marketer'] += 20;
+        } else if (answers[7] === 2) { // People-oriented profession
+            scores['Product Manager'] += 25;
+            scores['UX Designer'] += 15;
+        } else if (answers[7] === 3) { // Business or management role
+            scores['Product Manager'] += 30;
+            scores['Digital Marketer'] += 25;
+        }
+        
+        // Calculate final scores as percentages
+        const maxScore = Math.max(...Object.values(scores));
+        const normalizedScores = {};
+        
+        for (let career in scores) {
+            normalizedScores[career] = Math.round((scores[career] / maxScore) * 100);
+        }
+        
+        // Sort careers by score
+        const sortedCareers = Object.entries(normalizedScores)
+            .sort(([,a], [,b]) => b - a)
+            .slice(0, 5); // Top 5 careers
+        
+        // Calculate overall quiz score
+        const quizScore = normalizedScores[sortedCareers[0][0]]; // Use top career's match percentage
+        
+        return {
+            topCareers: sortedCareers,
+            topCareer: sortedCareers[0][0],
+            quizScore: quizScore,
+            allScores: normalizedScores,
+            answeredQuestions: Object.keys(answers).length,
+            totalQuestions: quiz.length
+        };
+    }
+
+    // Load first question when page loads
+    loadQuestion();
+</script>
+
+</body>
+</html>

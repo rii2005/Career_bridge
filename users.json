@@ -1,0 +1,150 @@
+{
+    "user_1": {
+        "username": null,
+        "email": null,
+        "password": null,
+        "phone": "",
+        "quiz_score": 100,
+        "top_career": "Product Manager",
+        "all_scores": {
+            "Data Analyst": 42,
+            "Digital Marketer": 46,
+            "Product Manager": 100,
+            "Software Developer": 46,
+            "UX Designer": 58
+        },
+        "top_careers": [
+            [
+                "Product Manager",
+                100
+            ],
+            [
+                "UX Designer",
+                58
+            ],
+            [
+                "Software Developer",
+                46
+            ],
+            [
+                "Digital Marketer",
+                46
+            ],
+            [
+                "Data Analyst",
+                42
+            ]
+        ]
+    },
+    "user_2": {
+        "username": null,
+        "email": "ameyvarankar8@gmail.com",
+        "mobile": "8928766397",
+        "password": "123456789",
+        "quiz_score": 100,
+        "top_career": "Product Manager",
+        "all_scores": {
+            "Data Analyst": 10,
+            "Digital Marketer": 62,
+            "Product Manager": 100,
+            "Software Developer": 21,
+            "UX Designer": 17
+        },
+        "top_careers": [
+            [
+                "Product Manager",
+                100
+            ],
+            [
+                "Digital Marketer",
+                62
+            ],
+            [
+                "Software Developer",
+                21
+            ],
+            [
+                "UX Designer",
+                17
+            ],
+            [
+                "Data Analyst",
+                10
+            ]
+        ]
+    },
+    "user_3": {
+        "username": null,
+        "email": "riddhituvarankar@gmail.com",
+        "mobile": "9221040931",
+        "password": "1234567890",
+        "quiz_score": 100,
+        "top_career": "Software Developer",
+        "all_scores": {
+            "Data Analyst": 95,
+            "Digital Marketer": 50,
+            "Product Manager": 60,
+            "Software Developer": 100,
+            "UX Designer": 90
+        },
+        "top_careers": [
+            [
+                "Software Developer",
+                100
+            ],
+            [
+                "Data Analyst",
+                95
+            ],
+            [
+                "UX Designer",
+                90
+            ],
+            [
+                "Product Manager",
+                60
+            ],
+            [
+                "Digital Marketer",
+                50
+            ]
+        ]
+    },
+    "user_4": {
+        "username": null,
+        "email": "mehta2mehta@gmail.com",
+        "mobile": "+917021413461",
+        "password": "987654321",
+        "quiz_score": 100,
+        "top_career": "Software Developer",
+        "all_scores": {
+            "Data Analyst": 64,
+            "Digital Marketer": 0,
+            "Product Manager": 18,
+            "Software Developer": 100,
+            "UX Designer": 0
+        },
+        "top_careers": [
+            [
+                "Software Developer",
+                100
+            ],
+            [
+                "Data Analyst",
+                64
+            ],
+            [
+                "Product Manager",
+                18
+            ],
+            [
+                "UX Designer",
+                0
+            ],
+            [
+                "Digital Marketer",
+                0
+            ]
+        ]
+    }
+}

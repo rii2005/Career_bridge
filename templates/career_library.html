@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Details</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+  color:#333;
+  overflow-y:auto;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background:#ffffff;
+  padding:14px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.navbar h2{
+  color:#2b2b2b;
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+  background:#6da05a;
+  color:white;
+  padding:50px 80px;
+}
+
+.hero h1{
+  font-size:36px;
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb{
+  background:#fff;
+  padding:15px 80px;
+  font-size:14px;
+  color:#666;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main{
+  display:flex;
+  padding:40px 80px;
+  gap:40px;
+}
+
+/* ===== LEFT CONTENT ===== */
+.content{
+  flex:3;
+  background:white;
+  padding:40px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.section{
+  margin-bottom:40px;
+}
+
+.section h2{
+  font-size:22px;
+  margin-bottom:15px;
+  border-bottom:2px solid #eee;
+  padding-bottom:8px;
+}
+
+.section p{
+  line-height:1.8;
+}
+
+.section ul{
+  padding-left:20px;
+}
+
+.section li{
+  margin-bottom:10px;
+}
+
+/* ===== RIGHT SIDEBAR ===== */
+.sidebar{
+  flex:1;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  height:fit-content;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.sidebar h3{
+  margin-bottom:15px;
+}
+
+.sidebar select{
+  width:100%;
+  padding:10px;
+}
+
+/* ===== IMAGE ===== */
+.image-box{
+  margin-top:20px;
+}
+
+.image-box img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .main{
+    flex-direction:column;
+    padding:20px;
+  }
+  .hero, .breadcrumb{
+    padding:20px;
+  }
+      .logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAV ===== -->
+<div class="navbar">
+  <div class="logo">
+             <img src="{{ url_for('static', filename='images/logo.png') }}">
+            
+        </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1 id="careerTitle">Architecture</h1>
+</div>
+
+<!-- ===== BREADCRUMB ===== -->
+<div class="breadcrumb">
+ <a href="career_library.html">HOME ></a> <a href="career_library.html">Career Library ></a> <span id="careerBread">Architecture</span>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+  <!-- LEFT CONTENT -->
+  <div class="content">
+
+    <div class="section">
+      <h2>Overview</h2>
+      <p id="overview"></p>
+    </div>
+
+    <div class="section">
+      <h2>Eligibility & Education</h2>
+      <p id="education"></p>
+    </div>
+
+    <div class="section">
+      <h2>Career Options</h2>
+      <ul id="options"></ul>
+    </div>
+
+    <div class="section">
+      <h2>Skills Required</h2>
+      <ul id="skills"></ul>
+    </div>
+
+    <div class="section">
+      <h2>Entrance Exams</h2>
+      <ul id="exams"></ul>
+    </div>
+
+    <div class="section">
+      <h2>Average Salary</h2>
+      <p id="salary"></p>
+    </div>
+
+    <div class="section">
+      <h2>Trending Fields</h2>
+      <p id="trends"></p>
+    </div>
+
+    <div class="image-box">
+      <img id="careerImg" src="">
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ===== CAREER DATA ===== */
+const careers = {
+  architecture:{
+    title:"Architecture",
+    overview:"Architecture is a highly ambitious field these days as structural designs and modern buildings are taking over not just the city, but the country's infrastructure is also getting a facelift and new avenues are opening up for the hopeful students. Architecture fields include Landscape Design, Urban Design and Planning, Ecological Management, Urban Conservation, Heritage Management amongst many others.While many people find this career fascinating and therefore lakhs of candidates apply and compete to get through the premier institutions through the entrance-test.It is recommended that aspirants take Maths, Physics, Chemistry and Engineering Drawing at 10+2 level for this course. There are multiple entrance tests such as NATA which is National Aptitude Test of Architecture and on the basis of ranking /marks obtained in these entrance tests, the students are selected for college courses",
+    education:"10+2 with Maths → B.Arch → M.Arch (optional)",
+    options:["Architect","Landscape Designer","Urban Planner","Interior Designer"],
+    skills:["Creativity","Design Thinking","Technical Drawing","Problem Solving"],
+    exams:["NATA","JEE Architecture"],
+    salary:"₹4 – 15 LPA",
+    trends:"Landscape Design, Urban Planning, Sustainable Architecture"
+  },
+  engineering:{
+    title:"Engineering",
+    overview:"Engineering focuses on innovation, construction, and technology development.",
+    education:"10+2 Science → B.Tech / BE",
+    options:["Computer","Mechanical","Civil","Electrical"],
+    skills:["Maths","Logic","Creativity"],
+    exams:["JEE Main","JEE Advanced"],
+    salary:"₹4 – 20 LPA",
+    trends:"AI, Data Science, Robotics",
+   
+  },
+  aviation:{
+    title:"Aviation",
+    overview:"",
+    education:"10+2 Science → Aviation Training",
+    options:["Pilot","Cabin Crew","ATC"],
+    skills:["Communication","Decision Making"],
+    exams:["DGCA","AFCAT"],
+    salary:"₹6 – 25 LPA",
+    trends:"Commercial Aviation, Drone Tech",
+  },
+  medical:{
+  title:"Medical",
+  overview:"The medical field focuses on diagnosing, treating, and preventing diseases to improve human health and quality of life. Doctors play a vital role in hospitals, clinics, and emergency care units. This career requires strong academic knowledge, patience, ethical responsibility, and dedication to service. Medical professionals directly impact society by saving lives and promoting health awareness.",
+  education:"10+2 Science → MBBS → MD/MS (optional)",
+  options:["General Physician","Surgeon","Pediatrician","Specialist Doctor"],
+  skills:["Biology Knowledge","Patience","Decision Making","Compassion"],
+  exams:["NEET-UG","NEET-PG"],
+  salary:"₹6 – 25 LPA",
+  trends:"Telemedicine, Specialized Treatments, Medical Research"
+},
+law:{
+  title:"Law",
+  overview:"Law is a professional career focused on justice, legal rights, and the application of laws. Legal professionals represent individuals, organizations, and governments in legal matters. Lawyers play a key role in maintaining law and order, resolving disputes, and ensuring fairness in society. This career requires strong analytical skills and clear communication.",
+  education:"10+2 → LLB (3 or 5 years)",
+  options:["Advocate","Legal Advisor","Judge","Corporate Lawyer"],
+  skills:["Critical Thinking","Argument Skills","Research","Communication"],
+  exams:["CLAT","AILET"],
+  salary:"₹4 – 20 LPA",
+  trends:"Corporate Law, Cyber Law, Intellectual Property"
+},
+management:{
+  title:"Management",
+  overview:"Management focuses on planning, organizing, and leading business operations effectively. Managers play a crucial role in decision-making, team leadership, and strategic growth of organizations. This career is suitable for individuals interested in leadership, business strategy, and problem-solving across industries.",
+  education:"Graduation → MBA",
+  options:["HR Manager","Marketing Manager","Operations Manager","Business Analyst"],
+  skills:["Leadership","Decision Making","Communication","Strategic Thinking"],
+  exams:["CAT","XAT","MAT"],
+  salary:"₹5 – 25 LPA",
+  trends:"Business Analytics, Digital Marketing, Startup Management"
+},
+it:{
+  title:"Computer Science / IT",
+  overview:"Computer Science and IT focus on software development, data management, and digital systems. Professionals in this field design applications, manage networks, and secure data. This career is at the center of digital transformation and offers global job opportunities.",
+  education:"10+2 Science → BCA / B.Tech / MCA",
+  options:["Software Developer","Web Developer","System Analyst","IT Consultant"],
+  skills:["Programming","Problem Solving","Logical Thinking"],
+  exams:["JEE","University Entrance Exams"],
+  salary:"₹4 – 30 LPA",
+  trends:"AI, Cloud Computing, Cyber Security"
+},
+datascience:{
+  title:"Data Science",
+  overview:"Data Science involves analyzing large amounts of data to discover patterns and insights that help organizations make better decisions. Data scientists use statistics, programming, and machine learning techniques. This career is highly demanded across industries such as finance, healthcare, and technology.",
+  education:"Graduation → Data Science Courses",
+  options:["Data Analyst","Data Scientist","ML Engineer"],
+  skills:["Statistics","Python","Analytical Thinking"],
+  exams:["Institute-based Exams"],
+  salary:"₹6 – 35 LPA",
+  trends:"AI Models, Predictive Analytics"
+},
+design:{
+  title:"Design",
+  overview:"Design careers focus on creating visual and user-friendly experiences. Designers work on branding, websites, applications, and digital products. This field combines creativity with technology and plays an important role in user engagement and product success.",
+  education:"Any Stream → Design Courses",
+  options:["Graphic Designer","UI/UX Designer","Product Designer"],
+  skills:["Creativity","Visual Thinking","Design Tools"],
+  exams:["NIFT","NID"],
+  salary:"₹3 – 15 LPA",
+  trends:"UX Research, Product Design"
+},
+government:{
+  title:"Government Services",
+  overview:"Government services offer stable and respected careers focused on public administration, law enforcement, and national development. Officers work in administration, police, defense, and public sector departments. This career emphasizes responsibility, leadership, and service to the nation.",
+  education:"Graduation (varies by exam)",
+  options:["IAS","IPS","SSC Officer","Bank Officer"],
+  skills:["Leadership","Decision Making","Public Administration"],
+  exams:["UPSC","SSC","Bank Exams"],
+  salary:"₹6 – 20 LPA",
+  trends:"Digital Governance, Public Policy"
+},
+ca:{
+  title:"Chartered Accountant",
+  overview:"Chartered Accountancy is a prestigious professional career focused on accounting, auditing, taxation, and financial management. CAs help individuals and businesses manage finances, reduce risks, and comply with legal regulations. This career demands discipline, strong analytical skills, and long-term commitment.",
+  education:"10+2 → CA Foundation → CA Intermediate → CA Final",
+  options:["Practicing CA","Corporate CA","Tax Consultant"],
+  skills:["Accounting","Problem Solving","Financial Analysis"],
+  exams:["CA Foundation","CA Intermediate","CA Final"],
+  salary:"₹6 – 25 LPA",
+  trends:"GST Advisory, Corporate Finance"
+},
+commerce:{
+  title:"Commerce & Accounting",
+  overview:"Commerce and accounting focus on managing financial records, taxation, auditing, and business transactions. Professionals in this field ensure financial accuracy, compliance with laws, and efficient money management for organizations. This career is ideal for individuals interested in finance, numbers, and business operations.",
+  education:"10+2 Commerce → B.Com → M.Com / CA / CMA",
+  options:["Accountant","Chartered Accountant","Auditor","Financial Analyst"],
+  skills:["Numerical Ability","Attention to Detail","Financial Knowledge"],
+  exams:["CA Foundation","CMA","University Exams"],
+  salary:"₹4 – 18 LPA",
+  trends:"Digital Accounting, Financial Analytics"
+},
+journalism:{
+  title:"Journalism & Media",
+  overview:"Journalism and media focus on collecting, analyzing, and presenting news and information to the public. Media professionals play a crucial role in shaping public opinion, spreading awareness, and maintaining transparency in society. This career values communication skills, ethics, and creativity.",
+  education:"10+2 → Mass Communication / Journalism",
+  options:["Journalist","News Anchor","Content Writer","Media Analyst"],
+  skills:["Communication","Research","Writing"],
+  exams:["Institute-Based Exams"],
+  salary:"₹3 – 15 LPA",
+  trends:"Digital Media, Online Journalism"
+},
+hotelmanagement:{
+  title:"Hotel Management",
+  overview:"Hotel management focuses on hospitality services, customer experience, and business operations in hotels, resorts, and tourism sectors. Professionals manage accommodation, food services, and guest relations to ensure comfort and satisfaction. This career suits individuals with strong interpersonal skills.",
+  education:"10+2 → Hotel Management Degree/Diploma",
+  options:["Hotel Manager","Front Office Manager","Event Manager"],
+  skills:["Communication","Customer Service","Leadership"],
+  exams:["NCHMCT JEE"],
+  salary:"₹3 – 12 LPA",
+  trends:"Luxury Hospitality, Tourism Growth"
+},
+teaching:{
+  title:"Education & Teaching",
+  overview:"Teaching is a respected career focused on educating, mentoring, and shaping future generations. Teachers work in schools, colleges, and training institutes. This profession requires subject knowledge, patience, and strong communication skills.",
+  education:"Graduation → B.Ed / M.Ed",
+  options:["School Teacher","College Lecturer","Education Consultant"],
+  skills:["Communication","Patience","Subject Expertise"],
+  exams:["CTET","State TET"],
+  salary:"₹3 – 15 LPA",
+  trends:"Online Education, EdTech"
+},
+fashion:{
+  title:"Fashion Designing",
+  overview:"Fashion designing is a creative career focused on clothing, accessories, and lifestyle products. Designers work on trends, fabrics, and styles to create appealing fashion collections. This field combines creativity with business and global fashion markets.",
+  education:"10+2 → Fashion Design Courses",
+  options:["Fashion Designer","Textile Designer","Stylist"],
+  skills:["Creativity","Trend Analysis","Design Tools"],
+  exams:["NIFT","NID"],
+  salary:"₹3 – 20 LPA",
+  trends:"Sustainable Fashion, Fashion Technology"
+},
+psychology:{
+  title:"Psychology",
+  overview:"Psychology studies human behavior, emotions, and mental processes. Psychologists help individuals improve mental health, manage stress, and understand behavior patterns. This career plays an important role in healthcare, education, and organizational development.",
+  education:"10+2 → BA/BSc Psychology → MA/MSc",
+  options:["Clinical Psychologist","Counselor","Organizational Psychologist"],
+  skills:["Empathy","Observation","Communication"],
+  exams:["University Entrance Exams"],
+  salary:"₹4 – 18 LPA",
+  trends:"Mental Health Awareness, Therapy Services"
+},
+defense:{
+  title:"Defense Services",
+  overview:"Defense services focus on protecting the nation through the army, navy, and air force. Officers are responsible for national security, disaster response, and peacekeeping missions. This career requires discipline, courage, and physical fitness.",
+  education:"10+2 / Graduation (varies by role)",
+  options:["Army Officer","Navy Officer","Air Force Officer"],
+  skills:["Leadership","Discipline","Physical Fitness"],
+  exams:["NDA","CDS","AFCAT"],
+  salary:"₹6 – 20 LPA",
+  trends:"Advanced Defense Technology"
+},
+agriculture:{
+  title:"Agriculture & Allied Sciences",
+  overview:"Agriculture careers focus on food production, farming technology, and rural development. Professionals work to improve crop yield, sustainability, and agricultural practices. This field is essential for economic growth and food security.",
+  education:"10+2 Science → B.Sc Agriculture",
+  options:["Agricultural Officer","Farm Manager","Agri Scientist"],
+  skills:["Scientific Knowledge","Field Work","Problem Solving"],
+  exams:["ICAR Exams"],
+  salary:"₹4 – 15 LPA",
+  trends:"AgriTech, Organic Farming"
+},
+sports:{
+  title:"Sports & Physical Education",
+  overview:"Sports and physical education careers focus on fitness, athletic performance, and sports training. Professionals may work as athletes, coaches, or trainers. This career promotes physical health, discipline, and teamwork.",
+  education:"10+2 → Sports Science / Physical Education",
+  options:["Athlete","Coach","Fitness Trainer"],
+  skills:["Physical Fitness","Discipline","Teamwork"],
+  exams:["Sports Authority Trials"],
+  salary:"₹3 – 25 LPA",
+  trends:"Sports Science, Fitness Industry"
+},
+digitalmarketing:{
+  title:"Digital Marketing",
+  overview:"Digital marketing focuses on promoting products, services, and brands using online platforms such as search engines, social media, websites, and email. Professionals analyze user behavior, create marketing strategies, and run online campaigns to increase visibility and sales. This career is ideal for creative and analytical individuals in the digital era.",
+  education:"Any Stream → Digital Marketing Courses",
+  options:["SEO Specialist","Social Media Manager","Digital Marketing Manager"],
+  skills:["Creativity","Analytics","Content Strategy"],
+  exams:["Institute-Based Certifications"],
+  salary:"₹4 – 20 LPA",
+  trends:"AI Marketing, Influencer Marketing"
+},
+contentwriting:{
+  title:"Content Writing",
+  overview:"Content writing involves creating written material for websites, blogs, social media, and digital platforms. Writers help brands communicate their message clearly and effectively. This career allows flexibility, creativity, and opportunities for freelancing and remote work.",
+  education:"Any Stream → Writing / Communication Courses",
+  options:["Content Writer","Copywriter","Technical Writer"],
+  skills:["Writing","Research","Creativity"],
+  exams:["None / Skill-Based"],
+  salary:"₹3 – 12 LPA",
+  trends:"SEO Content, AI-Assisted Writing"
+},
+entrepreneurship:{
+  title:"Entrepreneurship",
+  overview:"Entrepreneurship focuses on starting and managing new businesses or startups. Entrepreneurs identify problems, create innovative solutions, and build products or services for the market. This career requires risk-taking, leadership, and strategic thinking, offering high rewards and personal growth.",
+  education:"Any Stream → Business Knowledge",
+  options:["Startup Founder","Business Owner","Innovator"],
+  skills:["Leadership","Risk Management","Decision Making"],
+  exams:["None"],
+  salary:"₹Varies (Profit-Based)",
+  trends:"Startup Ecosystem, Innovation Hubs"
+},
+biotechnology:{
+  title:"Biotechnology",
+  overview:"Biotechnology applies biological science to develop products and technologies in healthcare, agriculture, and environmental sectors. Professionals work on research, genetic engineering, and medical innovations. This field plays a major role in scientific advancement and disease prevention.",
+  education:"10+2 Science → B.Sc / B.Tech Biotechnology",
+  options:["Biotech Researcher","Lab Scientist","Quality Analyst"],
+  skills:["Biology","Research Skills","Analytical Thinking"],
+  exams:["Institute-Based Exams"],
+  salary:"₹4 – 18 LPA",
+  trends:"Genetic Engineering, Bioinformatics"
+},
+eventmanagement:{
+  title:"Event Management",
+  overview:"Event management focuses on planning, organizing, and executing events such as weddings, conferences, concerts, and corporate functions. Professionals coordinate vendors, logistics, and clients to deliver successful events. This career requires organization and communication skills.",
+  education:"Any Stream → Event Management Courses",
+  options:["Event Planner","Wedding Planner","Corporate Event Manager"],
+  skills:["Planning","Communication","Creativity"],
+  exams:["Institute-Based"],
+  salary:"₹3 – 15 LPA",
+  trends:"Corporate Events, Experiential Marketing"
+},
+
+animation:{
+  title:"Animation & VFX",
+  overview:"Animation and VFX careers focus on creating visual effects, animated films, and digital content for movies, games, and advertisements. Artists use specialized software to bring stories and characters to life. This field combines creativity with technology.",
+  education:"10+2 → Animation / VFX Courses",
+  options:["Animator","VFX Artist","3D Modeler"],
+  skills:["Creativity","Animation Software","Visual Storytelling"],
+  exams:["Institute-Based"],
+  salary:"₹4 – 20 LPA",
+  trends:"Gaming Industry, CGI Films"
+},
+tourism:{
+  title:"Travel & Tourism",
+  overview:"Travel and tourism focus on managing travel services, tour planning, and hospitality experiences. Professionals help promote destinations, plan tours, and manage travel operations. This career suits individuals who enjoy interaction and global exposure.",
+  education:"10+2 → Tourism Management",
+  options:["Tour Manager","Travel Consultant","Tourism Officer"],
+  skills:["Communication","Planning","Customer Service"],
+  exams:["Institute-Based"],
+  salary:"₹3 – 12 LPA",
+  trends:"Eco Tourism, International Travel"
+},
+socialwork:{
+  title:"Social Work",
+  overview:"Social work focuses on improving the well-being of individuals and communities. Social workers support underprivileged groups, address social issues, and promote positive social change. This career emphasizes compassion, ethics, and social responsibility.",
+  education:"10+2 → Bachelor/Master of Social Work",
+  options:["Social Worker","NGO Manager","Community Officer"],
+  skills:["Empathy","Communication","Problem Solving"],
+  exams:["University-Based"],
+  salary:"₹3 – 10 LPA",
+  trends:"Community Development, Social Policy"
+},
+library:{
+  title:"Library & Information Science",
+  overview:"Library and information science focuses on managing books, digital resources, and information systems. Professionals organize, maintain, and provide access to knowledge resources in educational institutions, organizations, and research centers.",
+  education:"Graduation → Library Science",
+  options:["Librarian","Information Officer","Archivist"],
+  skills:["Organization","Information Management","Research"],
+  exams:["University Exams"],
+  salary:"₹3 – 10 LPA",
+  trends:"Digital Libraries, Information Systems"
+},
+
+
+};
+
+/* ===== LOAD CAREER ===== */
+const params = new URLSearchParams(window.location.search);
+let key = params.get("career") || "architecture";
+loadCareer(key);
+
+function loadCareer(key){
+  const c = careers[key];
+  document.getElementById("careerTitle").innerText = c.title;
+  document.getElementById("careerBread").innerText = c.title;
+  document.getElementById("overview").innerText = c.overview;
+  document.getElementById("education").innerText = c.education;
+  document.getElementById("salary").innerText = c.salary;
+  document.getElementById("trends").innerText = c.trends;
+  document.getElementById("careerImg").src = c.img;
+
+  fillList("options", c.options);
+  fillList("skills", c.skills);
+  fillList("exams", c.exams);
+}
+
+function fillList(id, items){
+  const ul = document.getElementById(id);
+  ul.innerHTML = "";
+  items.forEach(i => ul.innerHTML += `<li>${i}</li>`);
+}
+
+function changeCareer(val){
+  if(val){
+    window.location.href = "career_library.html?career=" + val;
+  }
+}
+</script>
+
+</body>
+</html>

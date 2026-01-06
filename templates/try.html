@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Counselor - Home</title>
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+        }
+        .popup.active {
+            display: block;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        .overlay.active {
+            display: block;
+        }
+        .popup button {
+            margin: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn-login {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-close {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Career Counselor</h1>
+    
+    <button id="startQuizBtn">Start Quiz</button>
+    
+    <!-- Popup for already registered users -->
+    <div class="overlay" id="overlay"></div>
+    <div class="popup" id="popup">
+        <h2>Already Registered!</h2>
+        <p>You already have an account. Please login to continue.</p>
+        <button class="btn-login" onclick="goToLogin()">Go to Login</button>
+        <button class="btn-close" onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        document.getElementById('startQuizBtn').addEventListener('click', async function() {
+            // Check if user is already registered
+            const response = await fetch('/check-user', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    identifier: localStorage.getItem('userEmail') || ''
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.registered) {
+                // Show popup - user already registered
+                document.getElementById('overlay').classList.add('active');
+                document.getElementById('popup').classList.add('active');
+            } else {
+                // Start quiz
+                window.location.href = '/quiz';
+            }
+        });
+        
+        function closePopup() {
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('popup').classList.remove('active');
+        }
+        
+        function goToLogin() {
+            window.location.href = '/login';
+        }
+    </script>
+</body>
+</html>

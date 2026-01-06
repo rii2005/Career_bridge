@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Library</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f5f7fb;
+}
+ .nav{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 95%;
+            z-index: 1000;
+            background-color: #6B78F0;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .nav-links a {
+            color:black;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+        .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.career-hero{
+  text-align: center;
+  max-width: 900px;
+  margin: 120px auto 60px; /* space below fixed navbar */
+  padding: 0 20px;
+}
+
+.career-hero h1{
+  font-size: 44px;
+  font-weight: 800;
+  color: #1b1f5c; /* deep professional blue */
+  margin-bottom: 15px;
+}
+
+.career-hero p{
+  font-size: 17px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.hero-search{
+  position: relative;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.hero-search input{
+  width: 100%;
+  padding: 15px 50px 15px 20px;
+  font-size: 16px;
+  border-radius: 40px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.hero-search .search-icon{
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #6b7280;
+}
+
+.container{
+  padding:40px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:80px;
+  height:80px;
+  object-fit:contain;
+  margin-bottom:15px;
+}
+
+.card h3{
+  margin:0;
+}
+    .logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="logo">
+                <div class="logo">
+             <img src="{{ url_for('static', filename='images/logo.png') }}">
+            
+        </div>
+                
+            </div>
+  <div class="nav">
+    <div><img src="#" width="120"></div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+        <div class="dropdown">
+             <button class="dropbtn">Features ▼</button>
+    <div class="dropdown-content">
+        <a href="findcareer.html">Find Career</a>
+        <a href="courses.html">Courses</a>
+        
+    </div>
+</div>
+<div class="dropdown">
+             <button class="dropbtn">Resourses▼</button>
+    <div class="dropdown-content">
+        <a href="career_library.html">Career library</a>
+        
+    </div>
+</div>
+        
+        <a href="home.html">Logout</a>
+    </div>
+</div>
+
+<div class="career-hero">
+  <h1>Discover Careers</h1>
+
+  <p>
+    Discover interesting things about different professions such as education,
+    scope, pay scale, and growth to plan your career journey.
+  </p>
+
+  <div class="hero-search">
+    <input type="text"  id="searchInput"placeholder="Your dream career is one search away" />
+    <span class="search-icon">🔍</span>
+  </div>
+</div>
+
+
+
+
+<div class="container">
+  <div class="grid">
+
+    <div class="card" onclick="openCareer('aviation')">
+      <img src="https://static.vecteezy.com/system/resources/previews/013/971/453/large_2x/aviation-logo-icon-and-symbol-template-free-vector.jpg">
+      <h3>Aviation</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('engineering')">
+      <img src="https://img.freepik.com/premium-vector/cute-structural-engineer-revising-plans-cartoon-vector_1022901-115506.jpg?w=2000">
+      <h3>Engineering</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('medical')">
+      <img src="https://static.vecteezy.com/system/resources/previews/002/651/018/original/medical-cross-symbol-with-cardiology-pulse-block-style-free-vector.jpg">
+      <h3>Medical</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('law')">
+      <img src="https://th.bing.com/th/id/OIP.MMw7_DtAEcMR-DTM0q1WoQHaHa?w=168&h=180&c=7&r=0&o=5&cb=ucfimg2&dpr=1.4&pid=1.7&ucfimg=1">
+      <h3>Law</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('management')">
+      <img src="https://static.vecteezy.com/system/resources/previews/014/300/059/original/partnership-or-leadership-concept-management-group-of-men-icon-professional-team-support-illustration-vector.jpg">
+      <h3>Mangament</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('it')">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/e9693c211255889.Y3JvcCwxNzU3LDEzNzQsMCw0Nw.png">
+      <h3>Computer Science / IT</h3>
+    </div>
+    <div class="card" onclick="openCareer('datascience')">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.K-OJXuZu7iDWdtdFiq6kiAHaHa?cb=ucfimg2&ucfimg=1&w=700&h=700&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Data Science</h3>
+    </div>
+    <div class="card" onclick="openCareer('design')">
+      <img src="https://www.bing.com/images/search?view=detailV2&ccid=mwUZlGYO&id=68A6467EFD647F2EBE092BDACFD8A07D891908FF&thid=OIP.mwUZlGYO12A84M789aNi0QHaE8&mediaurl=https%3a%2f%2frefinedimpact.com%2fwp-content%2fuploads%2fdesign-graphic-design.jpg&exph=534&expw=800&q=design&FORM=IRPRST&ck=975C4B2D777D6DFBC8C63F85D913EC9A&selectedIndex=13&itb=0">
+      <h3>Design</h3>
+    </div>
+    <div class="card" onclick="openCareer('government')">
+      <img src="https://png.pngtree.com/png-clipart/20230918/original/pngtree-monochrome-human-rights-government-icon-for-web-design-vector-png-image_12363076.png">
+      <h3>Government service</h3>
+    </div>
+    <div class="card" onclick="openCareer('ca')">
+      <img src="https://img.freepik.com/premium-photo/chartered-accountant-post-chartered-accountant-day-poster-july-1st-chartered-accountants_1050053-2463.jpg">
+      <h3>Chartered Accountant</h3>
+    </div>
+    <div class="card" onclick="openCareer('commerce')">
+      <img src="https://static.vecteezy.com/system/resources/previews/036/582/457/non_2x/illustration-graphic-cartoon-character-of-accounting-vector.jpg">
+      <h3>Commerce & Accounting</h3>
+    </div>
+    <div class="card" onclick="openCareer('journalism')">
+      <img src="https://jfeliciano10.files.wordpress.com/2019/03/journalism-photo.jpg">
+      <h3>Journalism & Media</h3>
+    </div>
+    <div class="card" onclick="openCareer('hotelmanagement')">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.jSzDobP7iAi17Ar1IH8CbwHaD3?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Hotel Management</h3>
+    </div>
+    <div class="card" onclick="openCareer('teaching')">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.1b7QZ-zAZtQ0v3FxabqBIwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Education & Teaching</h3>
+    </div>
+    <div class="card" onclick="openCareer('fashion')">
+      <img src="https://www.cmr.edu.in/blog/wp-content/uploads/2023/04/THE-ART-AND-SCIENCE-OF-FASHION-DESIGN.jpg">
+      <h3>Fashion Designing</h3>
+    </div>
+    <div class="card" onclick="openCareer('psychology')">
+      <img src="https://th.bing.com/th/id/OIP.ZQh0ET-bThgwKwYRtNlqwwHaGR?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Psychology</h3>
+    </div>
+    <div class="card" onclick="openCareer('defense')">
+      <img src="https://dehradunnda.com/wp-content/uploads/2017/01/blog-3.jpg">
+      <h3>Defense Services</h3>
+    </div>
+    <div class="card" onclick="openCareer('agriculture')">
+      <img src="https://uniteduniversity.edu.in/images/Content_Img/Course/aas.jpg">
+      <h3>Agriculture & Allied Sciences</h3>
+    </div>
+    <div class="card" onclick="openCareer('sports')">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.vSrGtoD7lFwajtwE0t9mFwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Sports & Physical Education</h3>
+    </div>
+    <div class="card" onclick="openCareer('digitalmarketing')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.QcASAa4wJISuJXH1LT2T5wHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Digital Marketing</h3>
+    </div>
+    <div class="card" onclick="openCareer('contentwriting')">
+      <img src="https://www.roboticmarketer.com/wp-content/uploads/2021/03/Content-Writer-Essential-Skills-scaled-1.jpg">
+      <h3>Content Writing</h3>
+    </div>
+    <div class="card" onclick="openCareer('entrepreneurship')">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.6LPCDb-V4xXPb8PX3n42AAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Entrepreneurship</h3>
+    </div>
+    <div class="card" onclick="openCareer('biotechnology')">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.tGp-SvmTsPU6s_cjmcYQTwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Biotechnology</h3>
+    </div>
+    <div class="card" onclick="openCareer('eventmanagement')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.v59PkVlNRyBGZ1vFS2X-iAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Event Management</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('animation & VFX')">
+      <img src="https://th.bing.com/th/id/OIP.E4GfVZBoiYysgvWpb5tHjwHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Animation & VFX</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('tourism')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.x3uP6bcoLZnWxsytHy531QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Travel & Tourism</h3>
+    </div>
+
+    <div class="card" onclick="openCareer('library')">
+      <img src="https://www.stjohns.edu/sites/default/files/2019-01/DSC_9760.1600x900.jpg">
+      <h3>Library & Information Science</h3>
+    </div>
+
+
+  </div>
+</div>
+
+<script>
+function openCareer(careerId){
+  window.location.href = "career_library.html?career=" + careerId;
+}
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+
+searchInput.addEventListener("input", function () {
+  const searchValue = searchInput.value.toLowerCase();
+
+  cards.forEach(card => {
+    const careerName = card.innerText.toLowerCase();
+
+    if (careerName.includes(searchValue)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Career Cards → Roadmap Popup</title>
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+         }
+         
+      .nav{
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 95%;
+         z-index: 1000;
+        background-color: #6B78F0;
+        padding: 12px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+
+         }
+         .nav-links a {
+        color:black;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 14px;
+    }
+     .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+     .hero {
+    position: relative;
+    background-image: url("../static/images/Group Personal Accident Insurance.jpg");
+    background-size: cover;
+    background-position:top center;
+    background-repeat: no-repeat;
+    
+    height: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+.search-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 100px 0;
+}
+
+.search-container form {
+    display: flex;
+    gap: 10px;
+}
+
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --accent:#2b6be6; --muted:#556074;
+  }
+  body{
+    margin:0; font-family: Inter, system-ui, Arial, sans-serif;
+    background:var(--bg); color:#0b1220; padding:26px;
+  }
+
+  h1{ text-align:center; margin:0 0 20px; font-size:20px; }
+
+  /* grid */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap:16px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:14px;
+    box-shadow:0 6px 18px rgba(11,18,32,0.06);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .card h3{ margin:0; font-size:16px; }
+  .card .short{ color:var(--muted); font-size:13px; }
+  .meta{ font-size:13px; color:var(--muted); }
+  .btn{
+    margin-top:auto; text-decoration:none; background:var(--accent);
+    color:white; padding:8px 12px; border-radius:8px; display:inline-block;
+    text-align:center; cursor:pointer;
+  }
+
+  /* popup */
+  .popup-bg{
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.5); z-index:9999; padding:20px;
+  }
+  .popup{
+    width:900px; max-width:100%; max-height:92vh; overflow:auto;
+    background:white; border-radius:12px; padding:18px; position:relative;
+    box-shadow:0 20px 60px rgba(2,6,23,0.3);
+  }
+  .close{
+    position:absolute; right:14px; top:12px; background:#ef4444; color:#fff;
+    border-radius:8px; padding:6px 9px; cursor:pointer; border:none;
+  }
+
+  .popup-header{ display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+  .popup-header h2{ margin:0; font-size:18px; }
+  .popup-meta{ color:var(--muted); font-size:13px; }
+
+  /* image area / fallback svg canvas */
+  .visual-wrap{ display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+  .visual{
+    flex:1 1 520px; min-width:300px; background:#fbfdff; border-radius:10px; padding:14px;
+    box-shadow:0 8px 28px rgba(2,6,23,0.06); position:relative;
+  }
+  .visual img{ width:100%; height:auto; display:block; border-radius:6px; }
+  .svg-wrap{ width:100%; height:760px; overflow:hidden; }
+
+  /* text steps column */
+  .steps-col{ width:320px; min-width:260px; display:flex; flex-direction:column; gap:10px; }
+  .step-item{ display:flex; gap:10px; align-items:flex-start; background:white; padding:10px; border-radius:8px; box-shadow:0 6px 16px rgba(2,6,23,0.04); }
+  .step-num{ min-width:36px; height:36px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .step-body h4{ margin:0; font-size:14px; }
+  .step-body p{ margin:6px 0 0; color:var(--muted); font-size:13px; }
+
+  @media (max-width:980px){
+    .visual-wrap{ flex-direction:column; }
+    .steps-col{ width:100%; }
+    .visual{ min-height:360px; height:auto; }
+     body{
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+         }
+         .nav{
+             position: fixed;
+    top: 0;
+    left: 0;
+    width: 95%;
+    z-index: 1000;
+        background-color: #6B78F0;
+        padding: 12px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+
+         }
+         .nav-links a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 14px;
+    }
+     .hero {
+    position: relative;
+    background-image: url("../static/images/Group Personal Accident Insurance.jpg");
+    background-size: cover;
+    background-position:top center;
+    background-repeat: no-repeat;
+    
+    height: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+  :root{
+    --bg:#f6f8fb; --card:#ffffff; --accent:#2b6be6; --muted:#556074;
+  }
+  body{
+    margin:0; font-family: Inter, system-ui, Arial, sans-serif;
+    background:var(--bg); color:#0b1220; padding:26px;
+  }
+
+  h1{ text-align:center; margin:0 0 20px; font-size:20px; }
+
+  /* grid */
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+    gap:16px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:14px;
+    box-shadow:0 6px 18px rgba(11,18,32,0.06);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .card h3{ margin:0; font-size:16px; }
+  .card .short{ color:var(--muted); font-size:13px; }
+  .meta{ font-size:13px; color:var(--muted); }
+  .btn{
+    margin-top:auto; text-decoration:none; background:var(--accent);
+    color:white; padding:8px 12px; border-radius:8px; display:inline-block;
+    text-align:center; cursor:pointer;
+  }
+
+  /* popup */
+  .popup-bg{
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.5); z-index:9999; padding:20px;
+  }
+  .popup{
+    width:900px; max-width:100%; max-height:92vh; overflow:auto;
+    background:white; border-radius:12px; padding:18px; position:relative;
+    box-shadow:0 20px 60px rgba(2,6,23,0.3);
+  }
+  .close{
+    position:absolute; right:14px; top:12px; background:#ef4444; color:#fff;
+    border-radius:8px; padding:6px 9px; cursor:pointer; border:none;
+  }
+
+  .popup-header{ display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+  .popup-header h2{ margin:0; font-size:18px; }
+  .popup-meta{ color:var(--muted); font-size:13px; }
+
+  /* image area / fallback svg canvas */
+  .visual-wrap{ display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+  .visual{
+    flex:1 1 520px; min-width:300px; background:#fbfdff; border-radius:10px; padding:14px;
+    box-shadow:0 8px 28px rgba(2,6,23,0.06); position:relative;
+  }
+  .visual img{ width:100%; height:auto; display:block; border-radius:6px; }
+  .svg-wrap{ width:100%; height:760px; overflow:hidden; }
+
+  /* text steps column */
+  .steps-col{ width:320px; min-width:260px; display:flex; flex-direction:column; gap:10px; }
+  .step-item{ display:flex; gap:10px; align-items:flex-start; background:white; padding:10px; border-radius:8px; box-shadow:0 6px 16px rgba(2,6,23,0.04); }
+  .step-num{ min-width:36px; height:36px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .step-body h4{ margin:0; font-size:14px; }
+  .step-body p{ margin:6px 0 0; color:var(--muted); font-size:13px; }
+
+  @media (max-width:980px){
+    .visual-wrap{ flex-direction:column; }
+    .steps-col{ width:100%; }
+    .visual{ min-height:360px; height:auto; }
+  }
+  }
+</style>
+</head>
+<body>
+   <div class="logo">
+                <div class="logo">
+             <img src="{{ url_for('static', filename='images/logo.png') }}">
+            
+        </div>
+                
+            </div>
+     <div class="nav">
+            <div><img src="#" width="120"></div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                 <a href="#">Dashboard</a>
+                     <div class="dropdown">
+             <button class="dropbtn">Features ▼</button>
+    <div class="dropdown-content">
+        <a href="findcareer.html">Find Career</a>
+        <a href="courses.html">Courses</a>
+    
+    </div>
+</div>
+                  <div class="dropdown">
+             <button class="dropbtn">Features ▼</button>
+    <div class="dropdown-content">
+        <a href="findcareer.html">Find Career</a>
+    </div></div>
+                   <a href="#">Logout</a>
+            </div>
+
+        </div>
+        
+<div class="search-container">
+    <form onsubmit="searchCareers(event)">
+        <input type="text" name="skill" placeholder="Enter your skill or interest">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+
+        </div>
+        
+
+        </div>
+
+
+<div class="grid" id="cardsGrid">
+  <!-- cards injected by JS -->
+</div>
+
+<!-- POPUP -->
+<div class="popup-bg" id="popupBg" onclick="closePopup(event)">
+  <div class="popup" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+    <button class="close" onclick="closePopup()">Close</button>
+
+    <div class="popup-header">
+      <h2 id="popupTitle">Career Roadmap</h2>
+      <div style="flex:1"></div>
+      <button onclick="downloadRoadmapPDF()" class="btn">
+  Download PDF
+</button>
+
+      <div class="popup-meta" id="popupMeta"></div>
+    </div>
+
+    <div class="visual-wrap"  id="roadmapContent">
+  
+      <div class="visual" id="visualArea">
+        <!-- image tries to load first; if fails, JS will draw svg into svgContainer -->
+        <img id="roadmapImage" src="" alt="roadmap image" style="display:none" onerror="imageFallback()" />
+        <div id="svgContainer" class="svg-wrap" aria-hidden="true"></div>
+      </div>
+
+      <!-- RIGHT: text steps -->
+      <div class="steps-col" id="stepsCol">
+        <!-- steps injected by JS -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* --- CAREERS DATA (20 entries) ---
+   You can edit texts/steps here. `img` is optional - by default code will try `images/<id>.png`
+*/
+const careers = [
+  { id:"architecture", name:"Architecture", short:"Design buildings & spaces", salary:"18–22 LPA", location:"Metro Cities",
+    steps:[
+      "Learn drawing & design basics",
+      "Study architecture fundamentals (B.Arch/Diploma)",
+      "Learn CAD, Revit & 3D tools",
+      "Do internships with firms",
+      "Build portfolio & apply for roles"
+    ]},
+  { id:"datascience", name:"Data Scientist", short:"Build ML & analytic models", salary:"20–35 LPA", location:"IT Hubs",
+    steps:[
+      "Learn Python & statistics",
+      "Study machine learning basics",
+      "Work on projects & datasets",
+      "Kaggle / internships",
+      "Apply for ML/Data roles"
+    ]},
+  { id:"uiux", name:"UI/UX Designer", short:"Design user experiences", salary:"10–18 LPA", location:"Remote + Cities",
+    steps:[
+      "Learn design fundamentals & research",
+      "Master Figma / prototyping",
+      "Create UX case studies",
+      "Build portfolio of UI flows",
+      "Apply to product teams or freelance"
+    ]},
+  { id:"softwaredev", name:"Software Developer", short:"Build applications & systems", salary:"12–30 LPA", location:"Global",
+    steps:[
+      "Learn programming fundamentals",
+      "Study data structures & algorithms",
+      "Learn full-stack tools (frontend/backend)",
+      "Build real apps & GitHub projects",
+      "Apply for internships and jobs"
+    ]},
+  { id:"cybersecurity", name:"Cyber Security Analyst", short:"Protect networks & systems", salary:"12–25 LPA", location:"Tech Hubs",
+    steps:[
+      "Learn networking & Linux basics",
+      "Study security fundamentals",
+      "Practice labs & CTFs",
+      "Get security certifications",
+      "Work in SOC / pen-test roles"
+    ]},
+  { id:"ai_engineer", name:"AI Engineer", short:"Develop AI systems", salary:"18–40 LPA", location:"Tech Hubs",
+    steps:[
+      "Master Python & ML math",
+      "Study deep learning frameworks",
+      "Build ML projects & deploy models",
+      "Contribute to ML codebases",
+      "Apply to AI/ML engineering roles"
+    ]},
+  { id:"doctor", name:"Doctor", short:"Diagnose & treat patients", salary:"12–50 LPA", location:"Hospitals",
+    steps:[
+      "Complete pre-med & NEET",
+      "Finish MBBS",
+      "Do internship & residency",
+      "Specialize (if desired)",
+      "Practice in hospitals/clinics"
+    ]},
+  { id:"nurse", name:"Nurse", short:"Provide clinical care", salary:"5–12 LPA", location:"Hospitals",
+    steps:[
+      "Complete nursing course (BSc/GNM)",
+      "Clinical training & internships",
+      "Get required license",
+      "Work in hospital wards",
+      "Specialize or advance education"
+    ]},
+  { id:"teacher", name:"Teacher", short:"Teach and guide students", salary:"3–8 LPA", location:"Schools & Colleges",
+    steps:[
+      "Complete subject degree",
+      "Do B.Ed / teacher training",
+      "Gain classroom experience",
+      "Create lesson plans & assessments",
+      "Apply for schools/colleges"
+    ]},
+  { id:"graphicdesign", name:"Graphic Designer", short:"Create visual branding", salary:"5–10 LPA", location:"Remote + Studios",
+    steps:[
+      "Learn design basics & typography",
+      "Master tools (Photoshop/Illustrator)",
+      "Create branding & mockups",
+      "Build a portfolio",
+      "Freelance or join agencies"
+    ]},
+  { id:"digitalmarketing", name:"Digital Marketer", short:"Promote brands online", salary:"4–12 LPA", location:"Cities + Remote",
+    steps:[
+      "Learn SEO & social marketing",
+      "Practice Google Ads & analytics",
+      "Create campaigns & case studies",
+      "Build marketing portfolio",
+      "Work at agencies or startups"
+    ]},
+  { id:"mechanicaleng", name:"Mechanical Engineer", short:"Machines & manufacturing", salary:"6–15 LPA", location:"Industrial Areas",
+    steps:[
+      "Learn core engineering fundamentals",
+      "Study CAD & manufacturing",
+      "Work on product design projects",
+      "Intern in workshops/factories",
+      "Join engineering teams"
+    ]},
+  { id:"civileng", name:"Civil Engineer", short:"Plan & build infrastructure", salary:"5–12 LPA", location:"Construction Sites",
+    steps:[
+      "Study civil engineering fundamentals",
+      "Learn structural analysis & CAD",
+      "Do site visits & internships",
+      "Work on projects & reports",
+      "Join construction/consulting firms"
+    ]},
+  { id:"electriceng", name:"Electrical Engineer", short:"Design electrical systems", salary:"6–14 LPA", location:"Tech + Industry",
+    steps:[
+      "Learn circuits & power systems",
+      "Study electronics & tools",
+      "Work on lab & practical projects",
+      "Intern in industry",
+      "Join product or power teams"
+    ]},
+  { id:"chef", name:"Chef", short:"Cook & design dishes", salary:"3–10 LPA", location:"Hotels & Restaurants",
+    steps:[
+      "Learn cooking basics & hygiene",
+      "Do culinary training",
+      "Practice in kitchens",
+      "Create signature dishes",
+      "Work in hotels or start a business"
+    ]},
+  { id:"pilot", name:"Pilot", short:"Fly aircraft professionally", salary:"20–80 LPA", location:"Airports",
+    steps:[
+      "Meet medical & education requirements",
+      "Enroll in flight school (CPL)",
+      "Accumulate flight hours",
+      "Get commercial license",
+      "Apply to airlines"
+    ]},
+  { id:"lawyer", name:"Lawyer", short:"Provide legal advice", salary:"8–25 LPA", location:"Courts & Firms",
+    steps:[
+      "Complete law degree (LLB/LLM)",
+      "Intern at law firms",
+      "Prepare for bar/licensing",
+      "Build case experience",
+      "Join law firm or practice"
+    ]},
+  { id:"accountant", name:"Accountant", short:"Handle financials", salary:"4–12 LPA", location:"Corporate",
+    steps:[
+      "Learn accounting basics",
+      "Pursue CA/ACCA/Commerce degree",
+      "Do articleship / internships",
+      "Work on audits & finance",
+      "Join corporates or firms"
+    ]},
+  { id:"pharmacist", name:"Pharmacist", short:"Prepare & dispense meds", salary:"4–10 LPA", location:"Hospitals & Stores",
+    steps:[
+      "Study pharmacy fundamentals",
+      "Complete B.Pharm / D.Pharm",
+      "Clinical & industrial training",
+      "Get license & practice",
+      "Join hospitals or industry"
+    ]},
+  { id:"entrepreneur", name:"Entrepreneur", short:"Start & grow businesses", salary:"Varies", location:"Anywhere",
+    steps:[
+      "Find ideas & validate market",
+      "Build MVP & small team",
+      "Get customers & iterate",
+      "Scale operations & funding",
+      "Grow business and expand"
+    ]}
+];
+
+
+function renderCards(list){
+  const grid = document.getElementById("cardsGrid");
+  grid.innerHTML = "";
+
+  if(list.length === 0){
+    grid.innerHTML = "<p style='text-align:center'>No careers found</p>";
+    return;
+  }
+
+  list.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = `
+      <h3>${c.name}</h3>
+      <div class="short">${c.short}</div>
+      <div class="meta">Salary: <strong>${c.salary}</strong> • Location: <strong>${c.location}</strong></div>
+      <div style="height:8px"></div>
+      <div class="btn" onclick="openCareer('${c.id}')">View Details</div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+// initial render
+renderCards(careers);
+
+function searchCareers(e){
+  e.preventDefault(); // stop page reload
+
+  const keyword = document.querySelector("input[name='skill']")
+    .value.toLowerCase()
+    .trim();
+
+  if(keyword === ""){
+    renderCards(careers);
+    return;
+  }
+
+  const filtered = careers.filter(c =>
+    c.name.toLowerCase().includes(keyword) ||
+    c.short.toLowerCase().includes(keyword) ||
+    c.steps.some(step => step.toLowerCase().includes(keyword))
+  );
+
+  renderCards(filtered);
+}
+
+
+/* --- Render cards --- */
+const grid = document.getElementById('cardsGrid');
+careers.forEach(c => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `<h3>${c.name}</h3>
+    <div class="short">${c.short}</div>
+    <div class="meta">Salary: <strong>${c.salary}</strong> • Location: <strong>${c.location}</strong></div>
+    <div style="height:8px"></div>
+    <div class="btn" onclick="openCareer('${c.id}')">View Details</div>`;
+  grid.appendChild(el);
+});
+
+/* --- Popup logic --- */
+const popupBg = document.getElementById('popupBg');
+const popupTitle = document.getElementById('popupTitle');
+const popupMeta = document.getElementById('popupMeta');
+const roadmapImage = document.getElementById('roadmapImage');
+const svgContainer = document.getElementById('svgContainer');
+const stepsCol = document.getElementById('stepsCol');
+
+function openCareer(id){
+  const career = careers.find(x=>x.id===id);
+  if(!career) return;
+  popupTitle.textContent = career.name + " Roadmap";
+  popupMeta.textContent = `${career.short} • ${career.location} • ${career.salary}`;
+
+  // try to load image first (path: images/<id>.png) - change if you want JPG or different folder
+  roadmapImage.style.display = 'block';
+  roadmapImage.src = `images/${career.id}.png`;
+  // clear svg container while image loads
+  svgContainer.innerHTML = '';
+  svgContainer.setAttribute('aria-hidden','true');
+
+  /* populate steps on right */
+  stepsCol.innerHTML = '';
+  career.steps.forEach((s,i)=>{
+    const div = document.createElement('div');
+    div.className = 'step-item';
+    div.innerHTML = `<div class="step-num">${i+1}</div>
+                     <div class="step-body"><h4>${i+1}. ${s.split('.')[0]}</h4><p>${s}</p></div>`;
+    stepsCol.appendChild(div);
+  });
+
+  // show popup after small delay (image either loads or falls back)
+  popupBg.style.display = 'flex';
+}
+
+/* if image fails to load, fallback to svg drawing */
+function imageFallback(){
+  roadmapImage.style.display = 'none';
+  // draw svg using last opened career (popupTitle contains name)
+  const careerName = popupTitle.textContent.split(' Roadmap')[0].toLowerCase().replace(/\s+/g,'');
+  // find career by id or name
+  let career = careers.find(c=>c.id===careerName);
+  if(!career){ // fallback by matching beginning of name
+    career = careers.find(c=>popupTitle.textContent.toLowerCase().includes(c.name.toLowerCase()));
+  }
+  if(!career) career = careers[0];
+
+  svgContainer.setAttribute('aria-hidden','false');
+  svgContainer.innerHTML = createRoadSVG(career.steps, career.name);
+}
+
+/* close popup */
+function closePopup(e){
+  if(e && e.target && e.target.id==='popupBg') { /* clicked background */ }
+  popupBg.style.display = 'none';
+  roadmapImage.src = ''; // reset
+  svgContainer.innerHTML = '';
+  stepsCol.innerHTML = '';
+}
+
+/* --- SVG Road generator: returns HTML string with SVG and positioned step labels --- */
+function createRoadSVG(steps, title){
+  // coordinates (approx) for markers along the curve (x,y) in viewBox 0..600 x 0..1200
+  const coords = [
+    {x:120,y:90}, {x:60,y:260}, {x:140,y:430}, {x:220,y:610}, {x:120,y:860}
+  ];
+  // if steps length differs, generate evenly along path:
+  const count = steps.length;
+  const spaced = [];
+  if(count === 5) spaced.push(...coords);
+  else {
+    // simple vertical spacing fallback
+    for(let i=0;i<count;i++){
+      spaced.push({x:120, y:80 + i*(920/(count-1))});
+    }
+  }
+
+  // build step boxes markup (left/right alternation)
+  let boxesHtml = '';
+  steps.forEach((s,i)=>{
+    const pos = spaced[i];
+    const side = (i % 2 === 0) ? 'left' : 'right';
+    const textX = side === 'left' ? pos.x - 140 : pos.x + 40;
+    const textAnchor = side === 'left' ? 'start' : 'start';
+    const dy = 6;
+    boxesHtml += `<foreignObject x="${textX}" y="${pos.y-24}" width="260" height="80">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Inter,Arial; font-size:14px; color:#0b1220;">
+        <div style="font-weight:700; margin-bottom:4px;">${i+1}. ${s.split('.')[0]}</div>
+        <div style="color:${'#556074'}; font-size:13px;">${s}</div>
+      </div>
+    </foreignObject>`;
+  });
+
+  // svg path - a smooth S-curve through markers (manually tuned)
+  const pathD = "M120 40 C 40 180, 40 320, 120 420 C 220 540, 220 660, 120 760 C 40 860, 40 980, 120 1120";
+
+  const svg = `
+    <svg viewBox="0 0 600 1200" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" fill="#fff9f6" rx="8" />
+      <!-- wide road -->
+      <path d="${pathD}" stroke="#e6f0ff" stroke-width="120" stroke-linecap="round" fill="none" />
+      <!-- center dashed -->
+      <path d="${pathD}" stroke="${'#2b6be6'}" stroke-width="8" stroke-linecap="round" stroke-dasharray="12 12" fill="none" />
+      <!-- small highlight -->
+      <path d="${pathD}" stroke="#f3f7ff" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9" />
+      <!-- markers -->
+      ${steps.map((s,i)=>{
+        const p = spaced[i];
+        return `<g>
+          <circle cx="${p.x}" cy="${p.y}" r="18" fill="#fff" stroke="#2b6be6" stroke-width="3"></circle>
+          <text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="12" font-weight="700" fill="#2b6be6">${i+1}</text>
+        </g>`;
+      }).join('')}
+      ${boxesHtml}
+      <!-- title top -->
+      <text x="300" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0b1220">${title} Roadmap</text>
+    </svg>
+  `;
+  return svg;
+}
+
+
+function downloadRoadmapPDF(){
+
+  const title = document.getElementById("popupTitle").innerText;
+  const steps = document.querySelectorAll(".step-item");
+
+  const pdfBox = document.getElementById("pdfRoadmap");
+  const pdfSteps = document.getElementById("pdfSteps");
+
+  // set title
+  document.getElementById("pdfTitle").innerText = title;
+
+  // clone steps
+  pdfSteps.innerHTML = "";
+  steps.forEach(step => {
+    const clone = step.cloneNode(true);
+    clone.style.marginBottom = "12px";
+    pdfSteps.appendChild(clone);
+  });
+
+  pdfBox.style.display = "block";
+
+  html2pdf().from(pdfBox).set({
+    margin: 15,
+    filename: title.replace(/\s+/g,"_") + ".pdf",
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).save().then(() => {
+    pdfBox.style.display = "none";
+  });
+}
+</script>
+
+
+<div id="pdfRoadmap" style="display:none; width:794px; padding:30px; background:white;">
+  <h2 id="pdfTitle" style="text-align:center; margin-bottom:20px;"></h2>
+
+  <div id="pdfSteps"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+
+
+</body>
+</html>

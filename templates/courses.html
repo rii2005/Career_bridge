@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        .nav{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 95%;
+            z-index: 1000;
+            background-color: #6B78F0;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .nav-links a {
+            color:black;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+        .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+        .explore-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;   
+            margin-top: 100px;
+            padding-left: 40px;
+        }
+
+        .explore-title {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .explore-all {
+            font-size: 16px;
+            font-weight: 600;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .explore-all:hover {
+            text-decoration: underline;
+        }
+
+        .course-container {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px 40px 40px 40px;
+            justify-content: center;
+        }
+
+        .course-card {
+            width: 18%;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 12px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .rating {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .course-title {
+            font-size: 16px;
+            margin: 8px 0;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .course-info {
+            font-size: 13px;
+            color: #666;
+            line-height: 22px;
+        }
+
+        .bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .visit-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .visit-btn:hover {
+            background: #0056b3;
+        }
+            .logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+     <div class="logo">
+                <div class="logo">
+             <img src="{{ url_for('static', filename='images/logo.png') }}">
+            
+        </div>
+                
+            </div>
+
+<div class="nav">
+    <div><img src="#" width="120"></div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+        <div class="dropdown">
+             <button class="dropbtn">Features ▼</button>
+    <div class="dropdown-content">
+        <a href="findcareer.html">Find Career</a>
+        <a href="courses.html">Courses</a>
+        
+    </div>
+</div>
+<div class="dropdown">
+             <button class="dropbtn">Resourses▼</button>
+    <div class="dropdown-content">
+        <a href="discover_career.html">Career library</a>
+
+    </div>
+</div>
+        
+        <a href="home.html">Logout</a>
+    </div>
+</div>
+
+<div class="explore-header">
+    <h2 class="explore-title">Explore Courses</h2>
+    <a href="all-courses.html" class="explore-all">Explore all →</a>
+</div>
+
+<div class="course-container">
+
+    <!-- First 8 cards only -->
+    <div class="course-card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" >
+        <div class="rating">⭐ 4.7 (4)</div>
+        <div class="course-title">UI/UX Design with Figma</div>
+        <div class="course-info">📘 8 Lessons • 20 Days • Beginner</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <img src="https://w3-lab.com/wp-content/uploads/2019/12/Get-the-Most-Fancied-Web-Development-Services-min-scaled.jpg">
+        <div class="rating">⭐ 4.8 (5)</div>
+        <div class="course-title">Web Development Bootcamp</div>
+        <div class="course-info">📘 10 Lessons • 30 Days • Beginner</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+    <div class="course-card">
+        <div class="sale-tag">SALE</div>
+        <img src="https://th.bing.com/th/id/OIP.Ql-Swn-AlLYpBW5zs3oFyQHaEx?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+        <div class="rating">⭐ 4.6 (7)</div>
+        <div class="course-title">Python for Beginners</div>
+        <div class="course-info">📘 12 Lessons • 25 Days • Beginner</div>
+        <div class="bottom-row">
+        <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+      <div class="course-card">
+        <img src="https://static.vecteezy.com/system/resources/previews/000/679/368/original/digital-marketing-icons-in-light-bulb-shape.jpg">
+        <div class="rating">⭐ 4.9 (10)</div>
+        <div class="course-title">Digital Marketing Mastery</div>
+        <div class="course-info">📘 15 Lessons • 40 Days • All Levels</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+     <div class="course-card">
+        <img src="https://www.wedowebapps.com/wp-content/uploads/2024/05/graphic-design.webp">
+        <div class="rating">⭐ 4.5 (3)</div>
+        <div class="course-title">Graphic Design Basics</div>
+        <div class="course-info">📘 6 Lessons • 15 Days • Beginner</div>
+        <div class="bottom-row">
+        <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+      <div class="course-card">
+        <div class="sale-tag">SALE</div>
+        <img src="https://reich-it.com/wp-content/uploads/cy.jpg">
+        <div class="rating">⭐ 4.7 (6)</div>
+        <div class="course-title">Cyber Security Essentials</div>
+        <div class="course-info">📘 9 Lessons • 20 Days • Intermediate</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+    <div class="course-card">
+        <img src="https://miro.medium.com/v2/resize:fit:1200/1*PTXHpPJ4rrDKqhSiVBGHMA.png">
+        <div class="rating">⭐ 4.3 (5)</div>
+        <div class="course-title">AI & Machine Learning</div>
+        <div class="course-info">📘 12 Lessons • 30 Days • Advanced</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+    <div class="course-card">
+        <img src="https://www.cm-alliance.com/hubfs/60776739_l%20(1).jpg#keepProtocol">
+        <div class="rating">⭐ 4.8 (4)</div>
+        <div class="course-title">Full Stack Development</div>
+        <div class="course-info">📘 20 Lessons • 60 Days • Expert</div>
+        <div class="bottom-row">
+            <<a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+    
+    
+
+</div>
+
+</body>
+</html>

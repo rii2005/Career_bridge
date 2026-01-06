@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Courses</title>
+    <style>
+        body {margin:0;font-family:Arial;background:#f4f4f4;}
+        .nav{position:fixed;top:0;left:0;width:95%;z-index:1000;background-color:#6B78F0;padding:12px 50px;display:flex;justify-content:space-between;align-items:center;color:white;}
+
+        .nav-links a{color:black;text-decoration:none;margin-left:25px;font-size:14px;}
+        .category-filters{margin:100px 40px 20px 40px;}
+        .category-filters button{padding:8px 15px;margin-right:10px;border:none;border-radius:5px;cursor:pointer;background:#ddd;font-weight:600;}
+        .category-filters button.active, .category-filters button:hover{background:#6B78F0;color:white;}
+        .course-container{margin-top:20px;display:flex;gap:20px;flex-wrap:wrap;padding:20px 40px 40px 40px;justify-content:center;}
+        .course-card{width:18%;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);padding:12px;position:relative;transition:.3s;}
+        .course-card:hover{transform:translateY(-5px);box-shadow:0 6px 18px rgba(0,0,0,0.15);}
+        .course-card img{width:100%;height:150px;object-fit:cover;border-radius:10px;}
+        .rating{margin-top:10px;font-size:14px;color:#555;}
+        .course-title{font-size:16px;margin:8px 0;color:#222;font-weight:bold;}
+        .course-info{font-size:13px;color:#666;line-height:22px;}
+        .bottom-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;}
+        .visit-btn{display:inline-block;padding:10px 20px;background:#007bff;color:white;text-decoration:none;border-radius:6px;font-size:16px;font-weight:600;transition:.3s;}
+        .visit-btn:hover{background:#0056b3;}
+        .save-btn{
+  background:#f1f3ff;
+  border:1px solid #6b78f0;
+  color:#6b78f0;
+  padding:8px 14px;
+  border-radius:6px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.save-btn.saved{
+  background:#6b78f0;
+  color:#fff;
+}
+ .logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <div><img src="{{ url_for('static', filename='images/logo.png') }}"></div>
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="home.html">Logout</a>
+    </div>
+</div>
+
+<div class="category-filters">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="softwarwe-e">Software enginerring and IT</button>
+    <button class="filter-btn" data-category="business">Business</button>
+    <button class="filter-btn" data-category="marketing">Sales & Marketing</button>
+    <button class="filter-btn" data-category="anaystics & scientics">Data analytics ans scientst</button>
+    <button class="filter-btn" data-category="helthcare">Healthcare</button>
+</div>
+
+<div class="course-container">
+    <!-- All courses go here -->
+    <div class="course-card softwarwe-e">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" >
+        <div class="rating">⭐ 4.7 (4)</div>
+        <div class="course-title">UI/UX Design with Figma</div>
+        <div class="course-info">📘 8 Lessons • 20 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+
+    </div>
+    <div class="course-card softwarwe-e">
+        <img src="https://w3-lab.com/wp-content/uploads/2019/12/Get-the-Most-Fancied-Web-Development-Services-min-scaled.jpg">
+        <div class="rating">⭐ 4.8 (5)</div>
+        <div class="course-title">Web Development Bootcamp</div>
+        <div class="course-info">📘 10 Lessons • 30 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+    <div class="course-card marketing">
+        <img src="https://static.vecteezy.com/system/resources/previews/000/679/368/original/digital-marketing-icons-in-light-bulb-shape.jpg">
+        <div class="rating">⭐ 4.9 (10)</div>
+        <div class="course-title">Digital Marketing Mastery</div>
+        <div class="course-info">📘 15 Lessons • 40 Days • All Levels</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+    <div class="course-card anaystics & scientics">
+        <img src="https://miro.medium.com/v2/resize:fit:1200/1*PTXHpPJ4rrDKqhSiVBGHMA.png">
+        <div class="rating">⭐ 4.3 (5)</div>
+        <div class="course-title">AI & Machine Learning</div>
+        <div class="course-info">📘 12 Lessons • 30 Days • Advanced</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+     <div class="course-card softwarwe-e">
+        <img src="https://www.cm-alliance.com/hubfs/60776739_l%20(1).jpg#keepProtocol">
+        <div class="rating">⭐ 4.7 (6)</div>
+        <div class="course-title">Cyber Security Essentials</div>
+        <div class="course-info">📘 9 Lessons • 20 Days • Intermediate</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+     </div>
+
+    <!-- CARD 8 -->
+    <div class="course-card softwarwe-e">
+        <img src="https://cdn.pixabay.com/photo/2015/09/17/17/25/code-944499_1280.jpg">
+        <div class="rating">⭐ 4.8 (4)</div>
+        <div class="course-title">Full Stack Development</div>
+        <div class="course-info">📘 20 Lessons • 60 Days • Expert</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="course-card anaystics & scientics">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.FHYTk1xYJcUP3hdjVK5RzwHaEc?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <div class="rating">⭐ 4.4 (3)</div>
+        <div class="course-title">Excel & Data Analytics</div>
+        <div class="course-info">📘 5 Lessons • 12 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 10 -->
+    <div class="course-card softwarwe-e">
+        <img src="https://static1.makeuseofimages.com/wordpress/wp-content/uploads/2024/05/11_amazing_android_apps_that_will_change_how_you_use_your_phone.jpg">
+        <div class="rating">⭐ 4.6 (8)</div>
+        <div class="course-title">Android App Development</div>
+        <div class="course-info">📘 14 Lessons • 45 Days • Intermediate</div>
+            <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+        </div>
+
+    <!-- CARD 11 -->
+    <div class="course-card softwarwe-e">
+        <img src="https://play-lh.googleusercontent.com/FCcziMA1_M9nGlJo6EnguMKlJ53Yor3tNmSqDUza9w9_wXrFLiAW2cOz-kD8S-N1Vvg">
+        <div class="rating">⭐ 4.5 (7)</div>
+        <div class="course-title">iOS App Development</div>
+        <div class="course-info">📘 10 Lessons • 30 Days • Intermediate</div>
+       <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="course-card business">
+        <img src="https://2.bp.blogspot.com/-RUdVRV2pxI0/WRSN-exqToI/AAAAAAAAAPM/QSt_XJgawCcbaOaVAltKAMpXcrugd5AZgCK4B/s1600/compunication+skils.jpg">
+        <div class="rating">⭐ 4.9 (12)</div>
+        <div class="course-title">Communication Skills</div>
+        <div class="course-info">📘 4 Lessons • 10 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 13 -->
+    <div class="course-card business">
+        <img src="https://www.excelebiz.in/wp-content/uploads/2023/03/strategy-plan-is-help-business-development.webp">
+        <div class="rating">⭐ 4.7 (9)</div>
+        <div class="course-title">Business Management</div>
+        <div class="course-info">📘 10 Lessons • 20 Days • All Levels</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 14 -->
+    <div class="course-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.F2IjrU7e_ehPagBlmLpVwwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <div class="rating">⭐ 4.6 (6)</div>
+        <div class="course-title">Photography Masterclass</div>
+        <div class="course-info">📘 6 Lessons • 15 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+        </div>
+    </div>
+
+    <!-- CARD 15 -->
+    <div class="course-card">
+        <img src="https://cdn.prod.website-files.com/5fac161927bf86485ba43fd0/66a7c85a74caa721f8711f76_66937127e8aa00f6312308be_media_1edafb7870db2060496ed4645fb14ebe45d3769d4.webp">
+        <div class="rating">⭐ 4.8 (11)</div>
+        <div class="course-title">Video Editing & Premiere Pro</div>
+        <div class="course-info">📘 14 Lessons • 25 Days • Beginner</div>
+        <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 16 -->
+    <div class="course-card">
+        <img src="https://www.roboticmarketer.com/wp-content/uploads/2021/03/Content-Writer-Essential-Skills-scaled-1.jpg">
+        <div class="rating">⭐ 4.3 (4)</div>
+        <div class="course-title">Content Writing Masterclass</div>
+        <div class="course-info">📘 6 Lessons • 18 Days • Beginner</div>
+         <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+        
+    </div>
+
+    <!-- CARD 17 -->
+    <div class="course-card business">
+        <img src="https://www.analyticssteps.com/backend/media/thumbnail/9772004/2435977_1606727680_finance.jpg">
+        <div class="rating">⭐ 4.9 (10)</div>
+        <div class="course-title">Financial Analysis</div>
+        <div class="course-info">📘 8 Lessons • 20 Days • Expert</div>
+         <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 18 -->
+    <div class="course-card softwarwe-e">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.tWuTp7Un7T0ytdEnJWn1lQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <div class="rating">⭐ 4.5 (8)</div>
+        <div class="course-title">React & Frontend Mastery</div>
+        <div class="course-info">📘 12 Lessons • 30 Days • Advanced</div>
+     <div class="bottom-row">
+  <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+  <button class="save-btn" onclick="toggleSave(this)">☆ Save</button>
+</div>
+    </div>
+
+    <!-- CARD 19 -->
+    <div class="course-card softwarwe-e">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.cYC5Qe6W9c7QJBpKzPvFdAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <div class="rating">⭐ 4.7 (9)</div>
+        <div class="course-title">Blockchain Fundamentals</div>
+        <div class="course-info">📘 9 Lessons • 22 Days • Intermediate</div>
+        <div class="bottom-row">
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+        </div>
+    </div>
+
+    <!-- CARD 20 -->
+    <div class="course-card business">
+        <img src="https://www.mbacentral.org/wp-content/uploads/2020/02/entrepreneurship-2048x1692.jpg">
+        <div class="rating">⭐ 4.4 (5)</div>
+        <div class="course-title">Startup & Entrepreneurship</div>
+        <div class="course-info">📘 10 Lessons • 30 Days • All Levels</div>
+        <div class="bottom-row">
+            <div class="instructor">👤 Logan</div>
+            <a href="https://www.coursera.org" target="_blank" class="visit-btn">Visit</a>
+
+        </div>
+    </div>
+     
+    <!-- COPY SAME CARD FOR MORE -->
+    
+</div>
+
+<script>
+    
+function toggleSave(btn){
+  btn.classList.toggle("saved");
+  btn.innerHTML = btn.classList.contains("saved") ? "★ Saved" : "☆ Save";
+}
+
+
+    const allCards = document.querySelectorAll('.course-card');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.getAttribute('data-category');
+            allCards.forEach(card => {
+                card.style.display = category === 'all' || card.classList.contains(category) ? 'block' : 'none';
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

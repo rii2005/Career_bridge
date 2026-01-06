@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Career Bridge | FAQs</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#060b3f,#0a1a6d);
+  color:#fff;
+}
+.nav{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #6B78F0;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+        .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 10px 15px;
+    color: white;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+/* ===== HEADER ===== */
+.header{
+  padding:60px 20px 30px;
+  text-align:center;
+  margin:40px;
+}
+.header h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+.header p{
+  opacity:.8;
+}
+
+/* ===== FAQ SECTION ===== */
+.faq-container{
+  max-width:900px;
+  margin:40px auto;
+  padding:0 20px;
+}
+.faq{
+  border-bottom:1px solid rgba(255,255,255,.2);
+  padding:20px 0;
+}
+.question{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+.question h3{
+  font-size:18px;
+  font-weight:500;
+}
+.icon{
+  font-size:26px;
+  transition:.3s;
+}
+.answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.answer p{
+  margin-top:15px;
+  color:#d6dbff;
+  line-height:1.6;
+}
+
+/* ACTIVE */
+.faq.active .answer{
+  max-height:300px;
+}
+.faq.active .icon{
+  transform:rotate(45deg);
+}
+
+
+</style>
+</head>
+
+<body>
+    <div class="nav">
+    <div><img src="#" width="120"></div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Dashboard</a>
+        <div class="dropdown">
+             <button class="dropbtn">Features ▼</button>
+    <div class="dropdown-content">
+        <a href="findcareer.html">Find Career</a>
+        <a href="courses.html">Courses</a>
+        <a href="#">Subscription</a>
+    </div>
+</div>
+<div class="dropdown">
+             <button class="dropbtn">Resourses▼</button>
+    <div class="dropdown-content">
+        <a href="career_library.html">Career library</a>
+        <a href="#">Vlogs</a>
+    </div>
+</div>
+        
+        <a href="home.html">Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Frequently Asked Questions</h1>
+  <p>Everything you need to know about Career Bridge</p>
+</div>
+
+
+
+<!-- FAQ CONTENT -->
+<div class="faq-container">
+
+  <div class="faq">
+    <div class="question">
+      <h3>Where can I explore career options on Career Bridge?</h3>
+      <span class="icon">+</span>
+    </div>
+    <div class="answer">
+      <p>
+        You can explore multiple career paths from the Career Library section.
+        Each career includes an overview, required skills, roadmap, salary insights,
+        and recommended courses.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>How does the career assessment work?</h3>
+      <span class="icon">+</span>
+    </div>
+    <div class="answer">
+      <p>
+        Our career assessment analyzes your interests, skills, and aptitude using
+        structured questions. After completion, you receive personalized career
+        recommendations with guidance.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>Can I save careers or courses for later?</h3>
+      <span class="icon">+</span>
+    </div>
+    <div class="answer">
+      <p>
+        Yes. Logged-in users can save careers and courses to their dashboard and
+        revisit them anytime under the Saved section.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>What do I get with a premium subscription?</h3>
+      <span class="icon">+</span>
+    </div>
+    <div class="answer">
+      <p>
+        Premium users get advanced career reports, full roadmaps, exclusive
+        webinars, mentor sessions, quiz results tracking, and priority support.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="question">
+      <h3>Is Career Bridge suitable for students and working professionals?</h3>
+      <span class="icon">+</span>
+    </div>
+    <div class="answer">
+      <p>
+        Absolutely. Career Bridge is designed for school students, college students,
+        fresh graduates, and working professionals looking to upskill or switch careers.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+const faqs = document.querySelectorAll(".faq");
+
+faqs.forEach(faq=>{
+  faq.querySelector(".question").addEventListener("click",()=>{
+    faqs.forEach(item=>{
+      if(item!==faq) item.classList.remove("active");
+    });
+    faq.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>
