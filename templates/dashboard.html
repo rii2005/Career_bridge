@@ -651,10 +651,7 @@
     <header>
         <div class="main-nav">
             <div class="logo">
-                <div class="logo">
-             <img src="{{ url_for('static', filename='images/logo.png') }}">
             
-        </div>
                 <h1>CareerBridge</h1>
             </div>
             <div class="nav-links">
@@ -665,7 +662,8 @@
     <div class="dropdown-content">
         <a href="findcareer.html">Find Career</a>
         <a href="courses.html">Courses</a>
-        <a href="#">Subscription</a>
+        <a href="career_transaction.html">Career Trasaction</a>
+
     </div>
 </div>
 <div class="dropdown">
@@ -684,7 +682,6 @@
         <div class="secondary-nav" id="secondaryNav">
             <a href="#" onclick="openProfileModal()">👤 Profile</a>
             <a href="#" onclick="showPage('saved')">⭐ Saved Courses</a>
-            <a href="#" onclick="showPage('quiz')">📝 Quiz History</a>
             <a href="#" onclick="showPage('settings')">⚙️ Settings</a>
         </div>
     </header>
@@ -744,6 +741,7 @@
                     </div>
                     <div class="stat-value" id="suggestedCareers">3</div>
                     <div class="stat-description">Suggested Careers</div>
+                    
                 </div>
 
                 <div class="stat-card">
@@ -763,6 +761,7 @@
                     <div class="stat-value" id="savedCourses">5</div>
                     <div class="stat-description">Saved Courses</div>
                 </div>
+                
 
                 <div class="stat-card">
                     <div class="stat-header">
@@ -772,6 +771,13 @@
                     <div class="stat-value" id="quizScore">82</div>
                     <div class="stat-description">Quiz Score</div>
                 </div>
+
+                
+  
+            </div>
+
+          
+
             </div>
 
             <div class="section-card">
@@ -857,6 +863,10 @@
     </div>
 
     <script>
+
+function navigateToSkillGap() {
+    window.location.href = '/skill-gap';
+}
     const careerWarningsData = {
         "UX Designer": [
             "You dislike repeated feedback & redesign",

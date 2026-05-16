@@ -84,6 +84,7 @@
 }
 .search-container {
     width: 100%;
+    height: 30px;
     display: flex;
     justify-content: center;
     margin: 100px 0;
@@ -288,28 +289,31 @@
 <body>
    <div class="logo">
                 <div class="logo">
-             <img src="{{ url_for('static', filename='images/logo.png') }}">
+             
+            
             
         </div>
                 
             </div>
      <div class="nav">
-            <div><img src="#" width="120"></div>
+            <div><H1>CareerBridge</H1></div>
             <div class="nav-links">
-                <a href="#">Home</a>
-                 <a href="#">Dashboard</a>
+                <a href="home.html">Home</a>
+                 <a href="dashboard.html">Dashboard</a>
                      <div class="dropdown">
              <button class="dropbtn">Features ▼</button>
     <div class="dropdown-content">
         <a href="findcareer.html">Find Career</a>
         <a href="courses.html">Courses</a>
+        <a href="career_transaction.html"> Career transaction</a>
     
     </div>
 </div>
                   <div class="dropdown">
-             <button class="dropbtn">Features ▼</button>
+             <button class="dropbtn">Resourses▼</button>
     <div class="dropdown-content">
-        <a href="findcareer.html">Find Career</a>
+      <a href="discover_career.html">Career library</a>
+        
     </div></div>
                    <a href="#">Logout</a>
             </div>
@@ -331,7 +335,6 @@
 
 
 <div class="grid" id="cardsGrid">
-  <!-- cards injected by JS -->
 </div>
 
 <!-- POPUP -->
@@ -359,7 +362,7 @@
 
       <!-- RIGHT: text steps -->
       <div class="steps-col" id="stepsCol">
-        <!-- steps injected by JS -->
+  
       </div>
     </div>
 
@@ -367,9 +370,6 @@
 </div>
 
 <script>
-/* --- CAREERS DATA (20 entries) ---
-   You can edit texts/steps here. `img` is optional - by default code will try `images/<id>.png`
-*/
 const careers = [
   { id:"architecture", name:"Architecture", short:"Design buildings & spaces", salary:"18–22 LPA", location:"Metro Cities",
     steps:[

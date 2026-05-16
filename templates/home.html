@@ -29,6 +29,8 @@
             align-items: center;
             z-index: 1000;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: white;
+
         }
 
 
@@ -437,31 +439,21 @@
 .social a:hover{
   color:#38bdf8;
 }
-
-    
-    
-
+.h1{ 
+    text-align:center; 
+    margin:0 0 20px;
+     font-size:20px; 
+     ;
+    }
 </style>
 </head>
-<body>
-
-<body>
-    <nav>
-                   <div class="logo">
-                <div class="logo">
-             <img src="{{ url_for('static', filename='images/logo.png') }}">
-            
-        </div>
-                
-            </div>
+<body>            
+     <nav>
+    <div class="logo">
+        <h2>CareerBridge</h2></div>
         <div class="nav-links">
-            <a href="home.html">Home</a>
-            <a href="#about">About us</a>
-            <a href="footer">Contact</a>
-            <a href="login.html">Login / Sign Up</a>
-        </div>
+            <a href="home.html">Home</a><a href="contact_us.html">About us</a> <a href="login.html">Login / Sign Up</a>  </div>     
     </nav>
-
     <section class="hero">
         <div class="bg-slider">
             <div class="bg-slide active" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
@@ -470,7 +462,6 @@
             <div class="bg-slide" style="background-image: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
             <div class="bg-slide" style="background-image: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
         </div>
-
         <div class="hero-content">
             <h1 class="hero-title">
                 Your career journey starts with <span class="highlight">one smart step</span>
@@ -482,12 +473,8 @@
         </div>
 
         <div class="slide-indicators">
-            <span class="indicator active" data-slide="0"></span>
-            <span class="indicator" data-slide="1"></span>
-            <span class="indicator" data-slide="2"></span>
-            <span class="indicator" data-slide="3"></span>
-            <span class="indicator" data-slide="4"></span>
-        </div>
+            <span class="indicator active" data-slide="0"></span><span class="indicator" data-slide="1"></span> 
+            <span class="indicator" data-slide="2"></span> <span class="indicator" data-slide="3"></span> <span class="indicator" data-slide="4"></span></div>
     </section>
 
 
@@ -496,19 +483,17 @@
             <h3>Data-driven recommendations</h3>
             <p>Our AI analyzes current market trends, job demand, and salary...</p>
         </div>
-
         <div class="why-box">
             <h3>Personalized matching</h3>
             <p>We match your unique skills and interests with career paths where you're most likely to succeed and find fulfillment.</p>
         </div>
-
         <div class="why-box">
             <h3>Custom learning roadmaps</h3>
             <p>Get step-by-step guidance on how to acquire the skills needed for your desired career path.</p>
         </div>
         <div class="why-box">
-            <h3>Curated Resources</h3>
-            <p>Connect with peers on similar career paths to share experiences, advice, and opportunities.</p>
+            <h3>Career Transition Advisor</h3>
+            <p>Plan your career shift with guided steps, skill mapping, and personalized roadmap.</p>
         </div>
         <div class="why-box">
             <h3>Community Support</h3>
@@ -519,36 +504,29 @@
             <p>Your personal information and career data are protected with entrprises grade security measures.</p>
         </div>
     </div>
-
 </div>
 
-<!-- HOW IT WORKS -->
 <div class="steps-section">
     <h2>How CareerBridge works</h2>
     <p>Our platform analyzes your skills and interests to recommend the best career paths.</p>
 
     <div class="steps-container">
-
         <div class="step">
             <div class="circle">1</div>
             <div class="step-title">Create Your Profile</div>
             <div class="step-text">Provide your interests and skills for personalized suggestions.</div>
         </div>
-
         <div class="step">
             <div class="circle">2</div>
             <div class="step-title">Get Recommendations</div>
             <div class="step-text">We match your profile with the best-fit jobs and careers.</div>
         </div>
-
         <div class="step">
             <div class="circle">3</div>
             <div class="step-title">Follow Your Roadmap</div>
             <div class="step-text">Receive a step-by-step roadmap to build your future.</div>
         </div>
-
     </div>
-
     <a href="login.html" class="btn2">Create Your Profile</a>
 </div>
 <footer>
@@ -571,19 +549,15 @@
     <p>32265532632</p>
     <p>CareerBridge@gmail.com</p>
   </div>
-    
-
     <!-- Quick Links -->
     <div>
       <div class="footer-title">Explore</div>
       <div class="footer-links">
-        <a href="{{ url_for('career_lib') }}">Career Library</a>
+        <a href="{{ url_for('career_library') }}">Career Library</a>
         <a href="{{ url_for('quiz') }}">Quiz</a>
-
         <a href="#">Roadmaps</a>
       </div>
     </div>
-
     <!-- Support -->
     <div>
       <div class="footer-title">Support</div>
@@ -606,7 +580,6 @@
         <button>Subscribe</button>
       </div>
     </div>
-
   </div>
 
   <div class="footer-bottom">
@@ -626,9 +599,7 @@
     <button onclick="window.location.href='/login'" style="margin:10px; padding:12px 30px; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; border:none; border-radius:50px; cursor:pointer; font-size:16px; font-weight:600;">Go to Login</button>
     <button onclick="closePopup()" style="margin:10px; padding:12px 30px; background:#f0f0f0; color:#333; border:none; border-radius:50px; cursor:pointer; font-size:16px; font-weight:600;">Close</button>
 </div>
-
 <script>
-// Override the "Start your test" button click
 document.addEventListener('DOMContentLoaded', function() {
     const startButton = document.querySelector('a[href="Quiz.html"]');
     if (startButton) {
@@ -639,7 +610,6 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 });
-
 async function checkAndStartQuiz() {
     try {
         const response = await fetch('/check-user', {
@@ -647,20 +617,19 @@ async function checkAndStartQuiz() {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({})
         });
-        
         const data = await response.json();
         
         if (data.registered) {
-            // Show popup
+            
             document.getElementById('overlay').style.display = 'block';
             document.getElementById('popup').style.display = 'block';
         } else {
-            // Start quiz
+            
             window.location.href = '/Quiz.html';
         }
     } catch (error) {
         console.error('Error:', error);
-        // If error, just go to quiz
+        
         window.location.href = '/Quiz.html';
     }
 }

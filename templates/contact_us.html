@@ -18,18 +18,6 @@
             padding-top: 80px;
         }
 
-        /* Header */
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-        }
-
         .main-nav {
             padding: 20px 40px;
             display: flex;
@@ -423,22 +411,7 @@
 </head>
 <body>
     
-    <!-- Header -->
-    <header>
-        <div class="main-nav">
-            <div class="logo">
-                <img src="{{ url_for('static', filename='images/logo.png') }}">
-               
-            </div>
-            <div class="nav-links">
-                <a href="/home">Home</a>
-                <a href="/about" class="active">About Us</a>
-                <a href="/quiz">Take Quiz</a>
-                <a href="/dashboard">Dashboard</a>
-                <a href="/login">Login</a>
-            </div>
-        </div>
-    </header>
+
 
     <!-- Main Content -->
     <div class="container">
@@ -455,8 +428,9 @@
             <div class="mission-content">
                 <div class="mission-card">
                     <div class="mission-card-icon">🚀</div>
-                    <h3>Empower Careers</h3>
-                    <p>We empower individuals to make informed career decisions by providing data-driven insights and personalized recommendations tailored to their unique skills and interests.</p>
+                    <h3>Career Trasaction</h3>
+                    <p>which provides personalized roadmap, skill gap analysis, and guided steps
+        to move into a new field successfully.</p>
                 </div>
                 <div class="mission-card">
                     <div class="mission-card-icon">🎓</div>
@@ -476,9 +450,13 @@
             <h2 class="section-title">Our Story</h2>
             <div class="story-content">
                 <div class="story-text">
-                    <p>CareerBridge was founded in 2024 with a simple yet powerful vision: to make career guidance accessible, accurate, and actionable for everyone.</p>
-                    <p>We recognized that millions of students and professionals struggle to find the right career path, often making decisions based on limited information or outdated advice. This inspired us to create an intelligent platform that combines advanced career assessments, personalized recommendations, and comprehensive learning resources.</p>
-                    <p>Today, CareerBridge serves thousands of users worldwide, helping them discover careers that align with their passions, skills, and goals.</p>
+                    <p>CareerBridge was founded in 2026 with a simple yet powerful vision: to make career guidance accessible, accurate, and actionable for everyone.</p>
+
+                      <p> We recognized that millions of students and professionals struggle to find the right career path, often making decisions based on limited information or outdated advice. This inspired us to create an intelligent platform that combines advanced career assessments, personalized recommendations, and comprehensive learning resources.</p>
+
+                      <p> As we grew, we observed a rising need among users who wished to shift from one career domain to another. To support these transitions, we introduced our Career Transition Advisor — a guided solution that helps individuals move from their current field to a new one through skill-gap analysis, step-by-step roadmaps, and personalized learning suggestions.</p>
+
+                     Today, CareerBridge serves thousands of users worldwide, helping them not only discover careers that align with their passions, skills, and goals, but also confidently transition into new professional paths with clarity and structured guidance.</p>
                 </div>
                 <div class="story-stats">
                     <div class="stat-box">
@@ -538,8 +516,8 @@
             <div class="team-grid">
                 <div class="team-member">
                     <div class="team-avatar">👨‍💼</div>
-                    <div class="team-name">Riddhi Patel</div>
-                    <div class="team-role">Founder & CEO</div>
+                    <div class="team-name">Riddhi Varankar</div>
+                    <div class="team-role">Founder</div>
                     <div class="team-description">Passionate about helping people find their dream careers through technology and innovation.</div>
                 </div>
                 <div class="team-member">
